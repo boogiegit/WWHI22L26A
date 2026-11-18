@@ -60,7 +60,7 @@
       padding: 0 0 80px;
     }
 
-    /* Keep the return control visible throughout the London information page. */
+        /* Keep the return control visible throughout the London information page. */
     .app-return {
       position: sticky;
       top: 0;
@@ -81,7 +81,7 @@
     }
     .app-return a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
-    /* ── Brand header ── */
+/* ── Brand header ── */
     .brand-bar {
       background: var(--navy);
       border-bottom: 3px solid var(--red);
@@ -89,7 +89,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      position: relative;
+      position: sticky;
+      top: 0;
+      z-index: 100; position: relative;
     }
     .brand-bar-left {
       display: flex;
@@ -908,7 +910,7 @@
 <nav class="app-return" aria-label="Return to app"><a href="./app.html">← Back to app</a></nav>
 
 <!-- ══════════════════════════════════════
-     BRAND BAR
+     STICKY BRAND BAR
      ══════════════════════════════════════ -->
 <div class="brand-bar">
   <div class="brand-bar-left">
