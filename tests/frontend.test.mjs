@@ -140,7 +140,7 @@ vm.runInContext('USE_REMOTE_STORAGE = true', context);
 assert.equal(vm.runInContext('tour.days.length',context),12);
 for(let day=1;day<=12;day++) {
   assert.ok(vm.runInContext(`endOfDayPreviewCard(dayByNumber(${day})).includes("Today's Journey Recap")`,context));
-  assert.equal(vm.runInContext(`dayLinksAndDocumentsSection(dayByNumber(${day})).includes('No links or documents')`,context), ![1,4,5,6,7].includes(day));
+  assert.equal(vm.runInContext(`dayLinksAndDocumentsSection(dayByNumber(${day})).includes('No links or documents')`,context), ![1,5,6].includes(day));
 }
 assert.equal(vm.runInContext('getDayResourceLinks(1).length',context),2);
 vm.runInContext('dayResourceCache.set(dayResourceLinksKey(1), JSON.stringify({items:[]}))', context);
