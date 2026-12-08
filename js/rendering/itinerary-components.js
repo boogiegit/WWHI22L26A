@@ -50,3 +50,9 @@ function itinerarySummaryRowMarkup(contentMarkup = "") {
           </div>
         </div>`;
 }
+
+function itineraryDepartureMorningMarkup(day, bucket) {
+  const items = day.guest?.departureMorning;
+  if (bucket.period !== "morning" || !Array.isArray(items) || !items.length) return "";
+  return `<div class="i-departure-morning"><p class="i-departure-zone">London departure morning · all times local</p><ul>${items.map(item => `<li><strong>${escapeHtml(item.time)}</strong><div><b>${escapeHtml(item.label)}</b>${item.note ? `<p>${escapeHtml(item.note)}</p>` : ""}</div></li>`).join("")}</ul></div>`;
+}

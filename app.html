@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Xmas Whirl 2026</title>
-<link rel="stylesheet" href="./css/app.css?v=20261208-navigation">
+<link rel="stylesheet" href="./css/app.css?v=20261208-departure">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
@@ -52,7 +52,7 @@
 <script src="./js/rendering/rewards-renderer.js?v=20261118-refinements"></script>
 <script src="./js/rendering/travel-impact-renderer.js?v=20261118-refinements"></script>
 <script src="./js/rendering/today-components.js?v=20261118-refinements"></script>
-<script src="./js/rendering/itinerary-components.js?v=20261118-refinements"></script>
+<script src="./js/rendering/itinerary-components.js?v=20261208-departure"></script>
 <script>
 const URL_PARAMS = new URLSearchParams(location.search);
 const DEFAULT_TOUR_CODE = "WWHI22L26A";
@@ -1252,6 +1252,7 @@ function itineraryPeriodMarkup(day) {
   return `
     <div class="i-summary">
       ${itineraryPeriods(day).filter((bucket) => bucket.text || bucket.highlights.length || bucket.pills.length).map((bucket) => itinerarySummaryRowMarkup(`${itineraryPeriodHeadingMarkup(bucket)}
+            ${itineraryDepartureMorningMarkup(day, bucket)}
             ${bucket.highlights.map((pill) => itinerarySpotlightRowMarkup(pill, itineraryTicketCard(bucket, pill))).join("")}
             ${itineraryPeriodPillFallbackMarkup(bucket)}`)).join("")}
     </div>`;

@@ -7270,3 +7270,11 @@ button.seating-meta-box {
 .london-welcome-image{display:block;width:calc(100% + 44px);max-width:none;margin:-22px -22px 22px;height:clamp(190px,32vw,360px);object-fit:cover;border-radius:14px 14px 0 0}.london-preparation .offline-guide-card{margin:22px 0 0}.london-preparation h3{line-height:1.4}
 
 .experiences-intro{padding-bottom:12px;margin-bottom:10px}.experiences-intro .interest-instruction{margin-bottom:0}.experiences-intro + .exp-grid{margin-top:0}.london-preparation .welcome-resources{margin:22px 0}.london-preparation .day-link-list{padding:0}
+
+.i-departure-morning { margin: 12px 0; padding: 14px; border-radius: 12px; background: #faf7f0; border: 1px solid #e6dcc5; }
+.i-departure-zone { margin: 0 0 10px; font-size: 12px; font-weight: 700; color: #75602f; }
+.i-departure-morning ul { list-style: none; padding: 0; margin: 0; }
+.i-departure-morning li { display: grid; grid-template-columns: 48px 1fr; gap: 10px; padding: 9px 0; font-size: 14px; line-height: 1.5; }
+.i-departure-morning li + li { border-top: 1px solid #e6dcc5; }
+.i-departure-morning li > strong { color: var(--red); font-variant-numeric: tabular-nums; }
+.i-departure-morning li p { margin: 3px 0 0; font-size: 13px; color: #555; }

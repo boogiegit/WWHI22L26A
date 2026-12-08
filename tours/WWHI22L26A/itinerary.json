@@ -23,7 +23,32 @@
           "Breakfast",
           "Dinner"
         ],
-        "heroImage": "assets/shared/today-heroes/amsterdam-01.jpg"
+        "heroImage": "assets/shared/today-heroes/amsterdam-01.jpg",
+        "departureMorning": [
+          {
+            "time": "05:30",
+            "label": "Wake-up call"
+          },
+          {
+            "time": "06:00",
+            "label": "Luggage collection",
+            "note": "Tower Hotel stays booked through Trafalgar: one suitcase per person outside your room. Independently booked Tower Hotel guests: bring luggage to the foyer before breakfast, no later than 06:30."
+          },
+          {
+            "time": "06:30",
+            "label": "Breakfast",
+            "note": "For Tower Hotel guests whose booking includes breakfast."
+          },
+          {
+            "time": "06:50",
+            "label": "Meet Brendon, your Travel Director",
+            "note": "Tower Hotel foyer, near the concierge desk. Bring your luggage and have your passport ready."
+          },
+          {
+            "time": "07:00",
+            "label": "Coach departs for Eurostar"
+          }
+        ]
       },
       "schedule": [
         {
