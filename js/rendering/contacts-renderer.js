@@ -84,9 +84,10 @@ function renderContacts() {
           <div class="hotel-hdr">
             <div class="hotel-icon">🛏</div>
             <div class="hotel-copy">
-              <div class="hotel-badge">${escapeHtml(hotel.city)} · Day ${hotel.arrivalDay} · ${escapeHtml(formatArrivalDate(hotel.arrivalDate))}</div>
+              <div class="hotel-badge">${escapeHtml(hotel.city)} · ${escapeHtml(hotel.arrivalLabel || `Day ${hotel.arrivalDay}`)} · ${escapeHtml(formatArrivalDate(hotel.arrivalDate))}</div>
               <div class="hotel-name">${escapeHtml(hotel.name)}</div>
               <div class="hotel-addr">${escapeHtml(hotel.address)}</div>
+              ${hotel.note ? `<div class="hotel-addr">${escapeHtml(hotel.note)}</div>` : ""}
               ${hotel.phone ? `<div class="hotel-addr" style="margin-top:6px">${escapeHtml(normalizePhone(hotel.phone))}</div>` : ""}
             </div>
           </div>

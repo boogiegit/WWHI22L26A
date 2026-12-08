@@ -1,6 +1,18 @@
 {
   "hotels": [
     {
+      "id": "hotel-london-park-plaza-riverbank",
+      "arrivalDay": 0,
+      "arrivalLabel": "London joining hotel",
+      "arrivalDate": "2026-12-20",
+      "city": "London",
+      "nights": 2,
+      "name": "Park Plaza London Riverbank",
+      "address": "18 Albert Embankment, London SE1 7TJ, United Kingdom",
+      "phone": "+44 333 400 6120",
+      "note": "London accommodation depends on your booking. Check your travel documents for included nights."
+    },
+    {
       "id": "hotel-01-mercure-hotel-amsterdam-city",
       "arrivalDay": 1,
       "city": "Amsterdam",
