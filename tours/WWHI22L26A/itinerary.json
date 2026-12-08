@@ -32,12 +32,12 @@
           {
             "time": "06:00",
             "label": "Luggage collection",
-            "note": "Park Plaza London Riverbank stays booked through Trafalgar: one suitcase per person outside your room. Independently booked Park Plaza London Riverbank guests: bring luggage to the foyer before breakfast, no later than 06:30."
+            "note": "Park Plaza London Riverbank stays booked through Trafalgar: one suitcase per person outside your room. Independently booked Park Plaza London Riverbank guests: bring luggage to the foyer no later than 06:30."
           },
           {
-            "time": "06:30",
-            "label": "Breakfast",
-            "note": "For Park Plaza London Riverbank guests whose booking includes breakfast."
+            "time": "06:15",
+            "label": "Boxed breakfast available",
+            "note": "Collect a light boxed breakfast from reception at Park Plaza London Riverbank from 06:15. Included only for guests whose hotel was booked through Trafalgar. Independently booked guests must arrange their own breakfast."
           },
           {
             "time": "06:50",
@@ -66,9 +66,9 @@
           "hideKindChip": false
         },
         {
-          "time": "06:30",
-          "title": "Breakfast",
-          "note": "",
+          "time": "06:15",
+          "title": "Boxed breakfast available",
+          "note": "Collect a light boxed breakfast from reception at Park Plaza London Riverbank from 06:15. Included only for guests whose hotel was booked through Trafalgar. Independently booked guests must arrange their own breakfast.",
           "kind": "meal",
           "hideKindChip": false
         },
