@@ -12,3 +12,8 @@ Do not overwrite server/config.local.php or .private/ during routine updates.
 The tour JSON is authoritative for bundled content. Published admin overrides
 are stored separately by the PHP backend. Run appropriate existing tests when
 changing application behavior; use the local preview for visual checks.
+
+# Reference sources
+
+- TTC / Trafalgar Hub: https://trafalgar.world/ttc-hub/#trafalgar
+  User-requested reference for guest guides and tour resources. Check Destination Guides (Italy and Other Regions) when matching tour cities. Only add verified matching guides; the catalogue changes over time. See `TTC-HUB-REFERENCE.md`.

@@ -140,7 +140,9 @@ async function saveDayResourceLinks(dayNumber, items) {
 
 function getCityGuideLinks(dayNumber) {
   const config = getJsonConfig(cityGuideLinksKey(dayNumber), cityGuideCache);
-  return Array.isArray(config?.items) ? config.items : [];
+  if (Array.isArray(config?.items)) return config.items;
+  const bundled = toolsConfig().cityGuides?.[dayNumber]?.links;
+  return Array.isArray(bundled) ? bundled : [];
 }
 
 function saveCityGuideLinks(dayNumber, items) {

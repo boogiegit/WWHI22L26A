@@ -451,3 +451,15 @@ assert.ok(welcomeResources.includes('og-trafalgar-know-before-you-go.jpg'));
 assert.ok(welcomeResources.includes('og-eurostar-boarding.jpg'));
 assert.ok(!vm.runInContext('renderExperiences()',context).includes('booking-note-inline'));
 console.log('PASS: permanent More destinations, welcome preview cards and offline saving after tools.');
+
+// Bundled destination guides appear on matching days without losing admin removals.
+for (const [day, names] of [[4,['Venice']],[5,['Venice','Rome']],[6,['Rome']],[7,['Rome','Florence']],[8,['Florence']]]) {
+  const links=vm.runInContext(`getCityGuideLinks(${day})`,context);
+  assert.deepEqual(Array.from(links,x=>x.title.split(' ')[0]),names);
+}
+assert.equal(vm.runInContext('getCityGuideLinks(1).length',context),0);
+vm.runInContext('cityGuideCache.set(cityGuideLinksKey(4), JSON.stringify({items:[]}))',context);
+assert.equal(vm.runInContext('getCityGuideLinks(4).length',context),0,'Explicit admin removal remains respected');
+vm.runInContext('cityGuideCache.delete(cityGuideLinksKey(4))',context);
+assert.ok(vm.runInContext('renderItineraryDays()',context).includes('Florence City Guide'));
+console.log('PASS: destination guide day matching, itinerary rendering and explicit admin removals.');

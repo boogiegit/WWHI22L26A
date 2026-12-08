@@ -32,16 +32,7 @@
         ]
       },
       "4": {
-        "links": [
-          {
-            "url": "https://trafalgar.world/guides/allbrands/regions/italy/venice-city-guide/",
-            "title": "Venice City Guide",
-            "description": "Landmarks, local food, yellow signs, Murano glass, and the engineering behind Venice.",
-            "image": "https://trafalgar.world/guides/allbrands/regions/italy/venice-city-guide/assets/og-venice-city-guide-v2.jpg",
-            "publisher": "trafalgar.world",
-            "kind": "link"
-          }
-        ]
+        "links": []
       },
       "5": {
         "links": [
@@ -68,16 +59,7 @@
         ]
       },
       "7": {
-        "links": [
-          {
-            "url": "https://trafalgar.world/guides/allbrands/regions/italy/florence-city-guide/",
-            "title": "Florence City Guide",
-            "description": "Duomo, Ponte Vecchio, leather, gold, food, viewpoints, and simple orientation for Florence.",
-            "image": "https://trafalgar.world/guides/allbrands/regions/italy/florence-city-guide/assets/og-florence-city-guide-v2.jpg",
-            "publisher": "trafalgar.world",
-            "kind": "link"
-          }
-        ]
+        "links": []
       }
     },
     "specialPassSystems": [],
@@ -383,6 +365,84 @@
           }
         ]
       }
-    ]
+    ],
+    "cityGuides": {
+      "4": {
+        "links": [
+          {
+            "url": "https://trafalgar.world/guides/allbrands/regions/italy/venice-city-guide/",
+            "image": "https://trafalgar.world/guides/allbrands/regions/italy/venice-city-guide/assets/venice-hero-lagoon.jpg",
+            "title": "Venice City Guide",
+            "description": "Explore Venice with this destination guide.",
+            "publisher": "TTC Hub",
+            "kind": "link"
+          }
+        ]
+      },
+      "5": {
+        "links": [
+          {
+            "url": "https://trafalgar.world/guides/allbrands/regions/italy/venice-city-guide/",
+            "image": "https://trafalgar.world/guides/allbrands/regions/italy/venice-city-guide/assets/venice-hero-lagoon.jpg",
+            "title": "Venice City Guide",
+            "description": "Explore Venice with this destination guide.",
+            "publisher": "TTC Hub",
+            "kind": "link"
+          },
+          {
+            "url": "https://trafalgar.world/guides/allbrands/regions/italy/rome-pre-stays/",
+            "image": "https://trafalgar.world/guides/allbrands/regions/italy/rome-pre-stays/assets/card-rome-pre-stays.jpg",
+            "title": "Rome Local Guide",
+            "description": "Local information and ideas for exploring Rome. This guide also includes pre-stay advice.",
+            "publisher": "TTC Hub",
+            "kind": "link"
+          }
+        ]
+      },
+      "6": {
+        "links": [
+          {
+            "url": "https://trafalgar.world/guides/allbrands/regions/italy/rome-pre-stays/",
+            "image": "https://trafalgar.world/guides/allbrands/regions/italy/rome-pre-stays/assets/card-rome-pre-stays.jpg",
+            "title": "Rome Local Guide",
+            "description": "Local information and ideas for exploring Rome. This guide also includes pre-stay advice.",
+            "publisher": "TTC Hub",
+            "kind": "link"
+          }
+        ]
+      },
+      "7": {
+        "links": [
+          {
+            "url": "https://trafalgar.world/guides/allbrands/regions/italy/rome-pre-stays/",
+            "image": "https://trafalgar.world/guides/allbrands/regions/italy/rome-pre-stays/assets/card-rome-pre-stays.jpg",
+            "title": "Rome Local Guide",
+            "description": "Local information and ideas for exploring Rome. This guide also includes pre-stay advice.",
+            "publisher": "TTC Hub",
+            "kind": "link"
+          },
+          {
+            "url": "https://trafalgar.world/guides/allbrands/regions/italy/florence-city-guide/",
+            "image": "https://trafalgar.world/guides/allbrands/regions/italy/florence-city-guide/assets/gic-hero-florence.jpg",
+            "title": "Florence City Guide",
+            "description": "Explore Florence with this destination guide.",
+            "publisher": "TTC Hub",
+            "kind": "link"
+          }
+        ]
+      },
+      "8": {
+        "links": [
+          {
+            "url": "https://trafalgar.world/guides/allbrands/regions/italy/florence-city-guide/",
+            "image": "https://trafalgar.world/guides/allbrands/regions/italy/florence-city-guide/assets/gic-hero-florence.jpg",
+            "title": "Florence City Guide",
+            "description": "Explore Florence with this destination guide.",
+            "publisher": "TTC Hub",
+            "kind": "link"
+          }
+        ]
+      }
+    }
   }
 }

@@ -37,7 +37,7 @@
 <script src="./js/services/announcements.js?v=20261118-refinements"></script>
 <script src="./js/services/auth.js?v=20261118-refinements"></script>
 <script src="./js/services/storage.js?v=20261118-refinements"></script>
-<script src="./js/services/admin-content-storage.js?v=20261118-refinements"></script>
+<script src="./js/services/admin-content-storage.js?v=20261208-city-guides"></script>
 <script src="./js/services/admin-content-overrides.js?v=20261118-refinements"></script>
 <script src="./js/viewer/document-viewer.js?v=20261118-refinements"></script>
 <script src="./js/maps/map-panel.js?v=20261118-refinements"></script>
@@ -4116,6 +4116,7 @@ function renderToday() {
     ${day.number === 14 ? dayMenuChoiceLookupCard(day) : ""}
     ${tomorrow && tomorrow.number !== day.number ? tomorrowPreviewCard(tomorrow) : ""}
     ${dayLinksAndDocumentsSection(day)}
+    ${getCityGuideLinks(day.number).length || FULL_ADMIN_UI ? cityGuidesSection(day) : ""}
     ${endOfDayPreviewCard(day)}
     <div class="full-spacer"></div>`;
 }
