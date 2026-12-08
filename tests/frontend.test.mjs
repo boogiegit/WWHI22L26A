@@ -416,7 +416,7 @@ at('2026-12-21T15:59:59Z');
 assert.equal(vm.runInContext('startHereOnly()',context),true);
 let welcomeOnly=vm.runInContext('renderToday()',context);
 assert.ok(welcomeOnly.includes('Welcome to London'));
-assert.ok(welcomeOnly.includes('londonskyview.jpg'));
+assert.ok(welcomeOnly.includes('london.png'));
 assert.ok(welcomeOnly.includes('offline-guide-save'));
 assert.ok(welcomeOnly.includes('before 18 December 2026'));
 vm.runInContext('onwardTravelOpen=true; renderApp()',context);
