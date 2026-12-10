@@ -36,13 +36,13 @@
           },
           {
             "time": "06:30",
-            "label": "Breakfast available",
-            "note": "Breakfast will be served on the first floor. For Park Plaza London Riverbank guests whose booking includes breakfast, whether booked through Trafalgar or independently. This breakfast arrangement does not apply to guests staying elsewhere. We know that 20 minutes is a short time for breakfast, but past guests have preferred this to a box breakfast. Thank you for your understanding."
+            "label": "Meet Brendon, your Travel Director",
+            "note": "Meet Brendon, your Travel Director, in the foyer of Park Plaza London Riverbank at 06:30, before going for breakfast. Bring your luggage and have your passport ready."
           },
           {
-            "time": "06:50",
-            "label": "Meet Brendon, your Travel Director",
-            "note": "Park Plaza London Riverbank foyer. Bring your luggage and have your passport ready."
+            "time": "06:30",
+            "label": "Breakfast available",
+            "note": "Breakfast will be served on the first floor. For Park Plaza London Riverbank guests whose booking includes breakfast, whether booked through Trafalgar or independently. This breakfast arrangement does not apply to guests staying elsewhere. We know that 20 minutes is a short time for breakfast, but past guests have preferred this to a box breakfast. Thank you for your understanding."
           },
           {
             "time": "07:00",
@@ -62,6 +62,13 @@
           "time": "06:00",
           "title": "Luggage",
           "note": "",
+          "kind": "included",
+          "hideKindChip": false
+        },
+        {
+          "time": "06:30",
+          "title": "Meet Brendon, your Travel Director",
+          "note": "Meet Brendon, your Travel Director, in the foyer of Park Plaza London Riverbank at 06:30, before going for breakfast. Bring your luggage and have your passport ready.",
           "kind": "included",
           "hideKindChip": false
         },
