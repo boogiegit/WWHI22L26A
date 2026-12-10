@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Xmas Whirl 2026</title>
-<link rel="stylesheet" href="./css/app.css?v=20261210-clarity">
+<link rel="stylesheet" href="./css/app.css?v=20261210-daily">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
@@ -32,8 +32,8 @@
 <script src="./js/core/resource-helpers.js?v=20261118-refinements"></script>
 <script src="./js/core/tour-config-helpers.js?v=20261118-refinements"></script>
 <script src="./js/core/today-state.js?v=20261118-refinements"></script>
-<script src="./js/services/offline-guide.js?v=20261210-clarity"></script>
-<script src="./js/services/experience-interest.js?v=20261210-clarity"></script>
+<script src="./js/services/offline-guide.js?v=20261210-daily"></script>
+<script src="./js/services/experience-interest.js?v=20261210-daily"></script>
 <script src="./js/services/announcements.js?v=20261118-refinements"></script>
 <script src="./js/services/auth.js?v=20261118-refinements"></script>
 <script src="./js/services/storage.js?v=20261118-refinements"></script>
@@ -47,7 +47,7 @@
 <script src="./js/services/analytics.js?v=20261118-refinements"></script>
 <script src="./js/services/onward-export.js?v=20261118-refinements"></script>
 <script src="./js/core/journey-recaps.js?v=20261118-refinements"></script>
-<script src="./js/rendering/experiences-renderer.js?v=20261210-clarity"></script>
+<script src="./js/rendering/experiences-renderer.js?v=20261210-daily"></script>
 <script src="./js/rendering/tools-renderer.js?v=20261118-refinements"></script>
 <script src="./js/rendering/rewards-renderer.js?v=20261118-refinements"></script>
 <script src="./js/rendering/travel-impact-renderer.js?v=20261118-refinements"></script>
@@ -3359,14 +3359,6 @@ function renderTodayImportantActions(day) {
       buttons: `<a class="today-action-btn" href="${escapeHtml(startInfoUrl)}" target="_blank" rel="noopener">Open Info</a>`
     }));
   }
-  if (day.number === 1) {
-    actions.push(renderTodayActionItem({
-      label: "Safety",
-      title: "Coach Safety",
-      sub: "Watch the safety video or open the TTC safety card.",
-      buttons: `<a class="today-action-btn" href="https://youtu.be/mvRVGluqxHo?si=UMdRCeL6J5OpHypb" target="_blank" rel="noopener">Video</a><button class="today-action-btn" type="button" onclick="return openDocumentViewer('assets/safety/ttc-safety-card-trafalgar-phone-v2.pdf', 'TTC Safety Card')">Safety Card</button>`
-    }));
-  }
   if ([1, 2].includes(day.number) && communityUrl) {
     actions.push(renderTodayActionItem({
       tone: "success",
@@ -3379,7 +3371,7 @@ function renderTodayImportantActions(day) {
   const resources = dayResourceButtons(day);
   if (!actions.length && !resources && !onwardTravelOpen) return "";
   return `
-    ${onwardTravelOpen && !londonPreparationVisible() ? renderOnwardTravelForm(loadOnwardTravelDraft()) : ""}
+    ${onwardTravelOpen && !startHereOnly() ? renderOnwardTravelForm(loadOnwardTravelDraft()) : ""}
     <section class="today-actions-card">
       <div class="today-actions-head">
         <div class="today-actions-kicker">Important Today</div>
@@ -4012,10 +4004,10 @@ function renderQuickAdminPanel() {
 }
 
 function londonPreparationVisible(now=Date.now()) {
-  return now < Date.parse(tour.meta.londonDepartureAt || '2026-12-22T07:00:00+00:00');
+  return now < Date.parse('2026-12-22T00:00:00+00:00');
 }
 function startHereOnly(now=Date.now()) {
-  return !ADMIN_MODE && !builderPreviewMode() && !localTodayPreviewMode() && now < Date.parse(tour.meta.dayOneReleaseAt || '2026-12-21T16:00:00+00:00');
+  return !ADMIN_MODE && !builderPreviewMode() && !localTodayPreviewMode() && londonPreparationVisible(now);
 }
 function renderWelcomeResources(){
   const day=dayByNumber(1);
@@ -4035,8 +4027,7 @@ function openPreparationHelp(id) {
   target.focus({preventScroll:true});
 }
 function guestDayHeading(day) {
-  const beforeDayOne = day.number === 1 && Date.now() < Date.parse('2026-12-22T00:00:00+00:00');
-  return `${beforeDayOne ? 'Tomorrow — ' : ''}${dateLong(day.date)}`;
+  return dateLong(day.date);
 }
 function dayOneNumberingNotice(day) {
   return day.number === 1 ? '<p class="app-day-notice">Tuesday 22 December · Day 1 in this app, including for guests on the 14-day trip.</p>' : '';
@@ -4049,7 +4040,7 @@ function renderLondonPreparation(){
 function refreshLondonPhase(){
   if(!tour)return;
   if(document.getElementById('start-here-only') && !startHereOnly())renderApp({preserveScroll:true});
-  if(Date.now() >= Date.parse(tour.meta.dayOneReleaseAt || '2026-12-21T16:00:00+00:00'))document.querySelector('.london-welcome-image')?.remove();
+  if(startHereOnly() && Date.now() >= Date.parse(tour.meta.dayOneReleaseAt || '2026-12-21T16:00:00+00:00') && !document.getElementById('departure-preview'))renderApp({preserveScroll:true});
   if(!londonPreparationVisible())document.getElementById('london-preparation')?.remove();
 }
 setInterval(refreshLondonPhase,1000);
@@ -4057,7 +4048,10 @@ window.addEventListener('focus',refreshLondonPhase);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLondonPhase();});
 
 function renderToday() {
-  if(startHereOnly())return `<div id="start-here-only">${renderLondonPreparation()}</div>`;
+  if(startHereOnly()) {
+    const preview = Date.now() >= Date.parse(tour.meta.dayOneReleaseAt || '2026-12-21T16:00:00+00:00');
+    return `<div id="start-here-only">${renderLondonPreparation()}${preview ? `<section id="departure-preview">${tomorrowPreviewCard(dayByNumber(1))}</section>` : ''}</div>`;
+  }
   const day = dayByNumber(displayDayNumber());
   const hotel = hotelForDay(day);
   const note = getDayNote(day.number);
@@ -4079,7 +4073,6 @@ function renderToday() {
   }
 
   return `
-    ${renderLondonPreparation()}
     ${renderBuilderTodayPreviewNav(day)}
     ${renderMobileAdminBar(day)}
     <div class="today-hero${todayHeroImage(day.number) ? " has-image" : ""}"${todayHeroImage(day.number) ? ` style="${todayHeroStyle(day.number)}"` : ""}>

@@ -317,7 +317,7 @@ context.fetch=normalFetch;
 console.log('PASS: all eight Nearby categories, location-based ordering, addresses, exact directions, permission denial and service-outage fallback.');
 
 // A minute tick updates clocks without replacing the screen or the reader's content.
-vm.runInContext("ADMIN_MODE=false; activeTab='today'; onwardTravelOpen=false; onwardSaving=false; renderApp()",context);
+vm.runInContext("ADMIN_MODE=true; activeTab='today'; onwardTravelOpen=false; onwardSaving=false; renderApp()",context);
 const readingScreen=document.getElementById('scr-today');
 const readingTimeline=document.getElementById('today-timeline');
 readingScreen.scrollTop=950;
@@ -395,7 +395,7 @@ assert.ok(vm.runInContext('announcementCaughtUp()',context).includes('You’re a
 assert.ok(vm.runInContext('renderExperiences()',context).includes('swiss-carriages-winter.jpeg'));
 console.log('PASS: five-button navigation, More destinations, caught-up message and winter carriage photo.');
 
-assert.equal(vm.runInContext("londonPreparationVisible(Date.parse('2026-12-22T06:59:59Z'))",context),true);
+assert.equal(vm.runInContext("londonPreparationVisible(Date.parse('2026-12-21T23:59:59Z'))",context),true);
 assert.equal(vm.runInContext("londonPreparationVisible(Date.parse('2026-12-22T07:00:00Z'))",context),false);
 context.navigator.onLine=false;
 vm.runInContext("interestState.items=[{experience:'known',people:2}];",context);
@@ -427,16 +427,21 @@ assert.ok(vm.runInContext('renderHeader()',context).includes('Start Here'));
 vm.runInContext('renderApp()',context);
 at('2026-12-21T16:00:00Z');
 vm.runInContext('refreshLondonPhase()',context);
-assert.equal(document.getElementById('start-here-only'),null);
-assert.ok(document.getElementById('today-timeline'));
-assert.equal(document.querySelector('.london-welcome-image'),null);
+assert.ok(document.getElementById('start-here-only'));
+assert.ok(document.getElementById('departure-preview'));
 assert.ok(document.getElementById('london-preparation'));
-at('2026-12-22T06:59:59Z');vm.runInContext('refreshLondonPhase()',context);
-assert.ok(document.getElementById('london-preparation'));
-at('2026-12-22T07:00:00Z');vm.runInContext('refreshLondonPhase()',context);
+at('2026-12-22T00:00:00Z');vm.runInContext('refreshLondonPhase()',context);
 assert.equal(document.getElementById('london-preparation'),null);
+assert.ok(document.getElementById('today-timeline'));
 at('2026-12-20T12:00:00Z');vm.runInContext('ADMIN_MODE=true',context);
-assert.ok(vm.runInContext('renderToday()',context).includes('today-timeline'),'Admin can still review schedules');
+for(let n=1;n<=12;n++) {
+  vm.runInContext(`setAdminDay(${n})`,context);
+  const daily=vm.runInContext('renderToday()',context);
+  assert.ok(daily.includes('today-timeline'));
+  assert.ok(!daily.includes('id="london-preparation"'));
+  assert.ok(!daily.includes('Coach Safety'));
+  assert.ok(!daily.includes('today-kicker">Tomorrow'));
+}
 context.Date=RealDate;
 console.log('PASS: guest Start Here only, exact release transition, London departure removal and admin schedule preview.');
 vm.runInContext('ADMIN_MODE=false; moreNavOpen=true; activeTab="today"',context);
@@ -465,7 +470,7 @@ assert.ok(vm.runInContext('renderItineraryDays()',context).includes('Florence Ci
 console.log('PASS: destination guide day matching, itinerary rendering and explicit admin removals.');
 
 at('2026-12-21T16:00:00Z');
-assert.match(vm.runInContext('guestDayHeading(dayByNumber(1))',context),/^Tomorrow — Tuesday/);
+assert.match(vm.runInContext('guestDayHeading(dayByNumber(1))',context),/^Tuesday/);
 at('2026-12-22T00:00:00Z');
 assert.doesNotMatch(vm.runInContext('guestDayHeading(dayByNumber(1))',context),/Tomorrow/);
 at('2026-12-20T12:00:00Z');
