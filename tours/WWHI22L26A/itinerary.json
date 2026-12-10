@@ -35,9 +35,9 @@
             "note": "Park Plaza London Riverbank stays booked through Trafalgar: one suitcase per person outside your room. Independently booked Park Plaza London Riverbank guests: bring luggage to the foyer no later than 06:30."
           },
           {
-            "time": "06:15",
-            "label": "Boxed breakfast available",
-            "note": "Collect a light boxed breakfast from reception at Park Plaza London Riverbank from 06:15. Included only for guests whose hotel was booked through Trafalgar. Independently booked guests must arrange their own breakfast."
+            "time": "06:30",
+            "label": "Breakfast available",
+            "note": "Breakfast will be served on the first floor. For Park Plaza London Riverbank guests whose booking includes breakfast, whether booked through Trafalgar or independently. This breakfast arrangement does not apply to guests staying elsewhere. We know that 20 minutes is a short time for breakfast, but past guests have preferred this to a box breakfast. Thank you for your understanding."
           },
           {
             "time": "06:50",
@@ -66,9 +66,9 @@
           "hideKindChip": false
         },
         {
-          "time": "06:15",
-          "title": "Boxed breakfast available",
-          "note": "Collect a light boxed breakfast from reception at Park Plaza London Riverbank from 06:15. Included only for guests whose hotel was booked through Trafalgar. Independently booked guests must arrange their own breakfast.",
+          "time": "06:30",
+          "title": "Breakfast available",
+          "note": "Breakfast will be served on the first floor. For Park Plaza London Riverbank guests whose booking includes breakfast, whether booked through Trafalgar or independently. This breakfast arrangement does not apply to guests staying elsewhere. We know that 20 minutes is a short time for breakfast, but past guests have preferred this to a box breakfast. Thank you for your understanding.",
           "kind": "meal",
           "hideKindChip": false
         },
