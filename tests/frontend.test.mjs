@@ -463,3 +463,17 @@ assert.equal(vm.runInContext('getCityGuideLinks(4).length',context),0,'Explicit 
 vm.runInContext('cityGuideCache.delete(cityGuideLinksKey(4))',context);
 assert.ok(vm.runInContext('renderItineraryDays()',context).includes('Florence City Guide'));
 console.log('PASS: destination guide day matching, itinerary rendering and explicit admin removals.');
+
+at('2026-12-21T16:00:00Z');
+assert.match(vm.runInContext('guestDayHeading(dayByNumber(1))',context),/^Tomorrow — Tuesday/);
+at('2026-12-22T00:00:00Z');
+assert.doesNotMatch(vm.runInContext('guestDayHeading(dayByNumber(1))',context),/Tomorrow/);
+at('2026-12-20T12:00:00Z');
+const preparation=vm.runInContext('renderLondonPreparation()',context);
+assert.ok(preparation.indexOf('Complete transfer details')<preparation.indexOf('<details'));
+assert.ok(preparation.includes('Day 1 in this app is Tuesday 22 December'));
+assert.ok(preparation.includes('id="save-app-instructions"'));
+at('2026-12-22T16:00:00Z');
+assert.match(vm.runInContext('tomorrowPreviewCard(dayByNumber(2))',context),/Tomorrow — Wednesday/);
+context.Date=RealDate;
+console.log('PASS: visible preparation actions and date-labelled departure preview.');

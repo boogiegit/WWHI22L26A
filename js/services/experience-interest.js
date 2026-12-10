@@ -26,7 +26,7 @@ function interestButton(experience) {
   const id=experience.experienceId; if(!id)return '';
   const saved=interestState.items.find(item=>item.experience===id);
   if(interestOffline())return `<div class="interest-action"><button class="interest-button" disabled>${saved?'✓ You’re interested':'Connect to show interest'}</button><small>${saved?'Changes available when connected':'Internet connection needed'}</small></div>`;
-  return `<div class="interest-action"><button class="interest-button ${saved?'selected':''}" type="button" onclick="openInterest('${jsString(id)}')">${saved?`✓ Interested · ${Number(saved.people)} ${Number(saved.people)===1?'person':'people'}`:'I’m interested'}</button><small>Show expression of interest</small></div>`;
+  return `<div class="interest-action"><button class="interest-button ${saved?'selected':''}" type="button" onclick="openInterest('${jsString(id)}')">${saved?`✓ Interested · ${Number(saved.people)} ${Number(saved.people)===1?'person':'people'}`:'I’m interested'}</button><small>Let Brendon know you’re interested</small></div>`;
 }
 function interestPanel() {
   const s=interestState;

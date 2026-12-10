@@ -7278,3 +7278,6 @@ button.seating-meta-box {
 .i-departure-morning li + li { border-top: 1px solid #e6dcc5; }
 .i-departure-morning li > strong { color: var(--red); font-variant-numeric: tabular-nums; }
 .i-departure-morning li p { margin: 3px 0 0; font-size: 13px; color: #555; }
+
+/* Clear guest preparation actions; preserve the London hero image size. */
+.app-day-notice{padding:16px;border:1px solid #c9b56f;border-left:4px solid #ad8522;border-radius:12px;background:#faf5e6;color:#352e21;line-height:1.55}.app-day-notice p{margin:8px 0 0}.preparation-actions{display:grid;gap:10px;margin:20px 0}.preparation-actions a,.preparation-actions button{display:block;text-align:left;padding:15px 18px;border:1px solid #d6c9a3;border-radius:12px;background:#fff;color:#8f1026;font:750 17px var(--ff-body, sans-serif);text-decoration:none;cursor:pointer}.preparation-actions span{display:block;margin-top:5px;color:#49443b;font:400 14px/1.5 var(--ff-body, sans-serif)}.today-kicker{font-size:clamp(18px,3vw,26px);font-weight:800;letter-spacing:.04em}.tomorrow-kicker{font-size:18px;font-weight:800}.preparation-actions :focus-visible{outline:3px solid #a51830;outline-offset:3px}

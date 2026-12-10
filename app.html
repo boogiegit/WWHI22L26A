@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Xmas Whirl 2026</title>
-<link rel="stylesheet" href="./css/app.css?v=20261208-departure">
+<link rel="stylesheet" href="./css/app.css?v=20261210-clarity">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
@@ -32,8 +32,8 @@
 <script src="./js/core/resource-helpers.js?v=20261118-refinements"></script>
 <script src="./js/core/tour-config-helpers.js?v=20261118-refinements"></script>
 <script src="./js/core/today-state.js?v=20261118-refinements"></script>
-<script src="./js/services/offline-guide.js?v=20261118-refinements"></script>
-<script src="./js/services/experience-interest.js?v=20261118-refinements"></script>
+<script src="./js/services/offline-guide.js?v=20261210-clarity"></script>
+<script src="./js/services/experience-interest.js?v=20261210-clarity"></script>
 <script src="./js/services/announcements.js?v=20261118-refinements"></script>
 <script src="./js/services/auth.js?v=20261118-refinements"></script>
 <script src="./js/services/storage.js?v=20261118-refinements"></script>
@@ -47,7 +47,7 @@
 <script src="./js/services/analytics.js?v=20261118-refinements"></script>
 <script src="./js/services/onward-export.js?v=20261118-refinements"></script>
 <script src="./js/core/journey-recaps.js?v=20261118-refinements"></script>
-<script src="./js/rendering/experiences-renderer.js?v=20261118-refinements"></script>
+<script src="./js/rendering/experiences-renderer.js?v=20261210-clarity"></script>
 <script src="./js/rendering/tools-renderer.js?v=20261118-refinements"></script>
 <script src="./js/rendering/rewards-renderer.js?v=20261118-refinements"></script>
 <script src="./js/rendering/travel-impact-renderer.js?v=20261118-refinements"></script>
@@ -1636,9 +1636,9 @@ function tomorrowPreviewCard(day) {
   const resources = dayResources(day);
   return `
     <div class="tomorrow-card">
-      <div class="tomorrow-kicker">Tomorrow is ready</div>
+      <div class="tomorrow-kicker">Tomorrow — ${escapeHtml(dateLong(day.date))}</div>
       <div class="tomorrow-title">Day ${day.number} · ${escapeHtml(day.guest.title || day.technical.routeTitle)}</div>
-      <div class="tomorrow-copy">Available from 4 p.m. so you can check tomorrow's timings, meeting points and seating plan the night before.</div>
+      <div class="tomorrow-copy">These are tomorrow’s plans. Check the date above before following the timings.</div>
       <div class="tomorrow-ready-pill">Unlocked for tomorrow</div>
       <div class="seating-head" style="padding:0; border-top:none;">
         <div class="brief-hdr" style="margin:0 0 12px; font-size:12px; letter-spacing:0.14em; color:var(--dim)">Tomorrow at a glance</div>
@@ -4022,10 +4022,29 @@ function renderWelcomeResources(){
   const links=getDayResourceLinks(1).filter(item=>/know-before-you-go|eurostar/i.test(item.url || ''));
   return `<section class="welcome-resources"><h3>Know before you travel</h3><div class="day-link-list">${links.map(item=>dayResourceItemCard(item,day)).join('')}</div></section>`;
 }
+function openPreparationTransfer() {
+  setOnwardTravelOpen(true);
+  document.querySelector('#london-preparation form')?.scrollIntoView({block:'start',behavior:'smooth'});
+}
+function openPreparationHelp(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const details = target.closest('details');
+  if (details) details.open = true;
+  target.scrollIntoView({block:'center', behavior:'smooth'});
+  target.focus({preventScroll:true});
+}
+function guestDayHeading(day) {
+  const beforeDayOne = day.number === 1 && Date.now() < Date.parse('2026-12-22T00:00:00+00:00');
+  return `${beforeDayOne ? 'Tomorrow — ' : ''}${dateLong(day.date)}`;
+}
+function dayOneNumberingNotice(day) {
+  return day.number === 1 ? '<p class="app-day-notice">Tuesday 22 December · Day 1 in this app, including for guests on the 14-day trip.</p>' : '';
+}
 function renderLondonPreparation(){
   if(!londonPreparationVisible())return '';
   const image = Date.now() < Date.parse(tour.meta.dayOneReleaseAt || '2026-12-21T16:00:00+00:00') ? '<img class="london-welcome-image" src="https://brendonbush.com/images/london.png" alt="London skyline">' : '';
-  return `<section id="london-preparation" class="london-preparation">${image}<p class="sec-label">START HERE</p><h2>Welcome to London</h2><p>Airport arrivals, your hotel, London sightseeing and Tuesday 22 December departure instructions.</p><a class="london-primary" href="./welcome.html">London information</a><details ${onwardTravelOpen ? 'open' : ''}><summary>Before we travel · a few essentials</summary><h3>Special dietary requirements — please tell me before 18 December</h3><p><strong>If you have any food allergies or special dietary requirements, I need to know before 18 December 2026.</strong> Please include the full name of each person and their requirements.</p><p><a href="mailto:bushylove74@gmail.com?subject=Xmas%20Whirl%202026%20-%20Dietary%20requirements&body=Name(s)%3A%20%0AFood%20allergies%20or%20dietary%20requirements%3A%20"><strong>Tap here to email Brendon your dietary requirements</strong></a></p><h3>Onward travel &amp; airport transfers</h3><p>Using the complimentary Paris transfer, a booked private transfer, or the Trafalgar Eurostar extension? Please send your details so I can check the arrangements. If you are making all your own arrangements and need no transfer, you do not need to complete this form.</p>${renderOnwardTravelPrompt()}<h3>Save this app to your phone</h3><p>iPhone: in Safari, tap Share → Add to Home Screen.<br>Android: in Chrome, open the ⋮ menu → Add to Home screen or Install app.</p><h3>Turn on announcement alerts</h3><p>Open Announcements and tap Enable alerts to receive trip updates.</p><button type="button" class="tools-admin-btn secondary" onclick="setTab('announcements')">Open Announcements</button></details>${renderWelcomeResources()}${offlineGuideCard()}</section>`;
+  return `<section id="london-preparation" class="london-preparation">${image}<p class="sec-label">START HERE</p><h2>Welcome to London</h2><aside class="app-day-notice"><strong>Day 1 in this app is Tuesday 22 December</strong><p>We count from the day you meet Brendon and leave London for Amsterdam. Your booking may call this Day 3, but everyone follows the same day numbers in this app.</p></aside><p class="schedule-release">Your departure schedule will appear in Today from 4 p.m. London time on Monday 21 December.</p><p>Airport arrivals, your hotel, London sightseeing and Tuesday 22 December departure instructions.</p><a class="london-primary" href="./welcome.html">London information</a><div class="preparation-actions" aria-label="Before we travel"><a href="mailto:bushylove74@gmail.com?subject=Xmas%20Whirl%202026%20-%20Dietary%20requirements&amp;body=Name(s)%3A%20%0AFood%20allergies%20or%20dietary%20requirements%3A%20">Send dietary requirements<span>Any allergies or dietary needs? Email before 18 December.</span></a><button type="button" onclick="openPreparationTransfer()">Complete transfer details<span>For guests using our Paris or London airport transfers.</span></button><button type="button" onclick="openPreparationHelp('save-app-instructions')">Save app to your phone<span>Show iPhone and Android instructions.</span></button></div><details ${onwardTravelOpen ? 'open' : ''}><summary>Before we travel · a few essentials</summary><h3>Special dietary requirements — please tell me before 18 December</h3><p><strong>If you have any food allergies or special dietary requirements, I need to know before 18 December 2026.</strong> Please include the full name of each person and their requirements.</p><p><a href="mailto:bushylove74@gmail.com?subject=Xmas%20Whirl%202026%20-%20Dietary%20requirements&body=Name(s)%3A%20%0AFood%20allergies%20or%20dietary%20requirements%3A%20"><strong>Tap here to email Brendon your dietary requirements</strong></a></p><h3>Onward travel &amp; airport transfers</h3><p>Using the complimentary Paris transfer, a booked private transfer, or the Trafalgar Eurostar extension? Please send your details so I can check the arrangements. If you are making all your own arrangements and need no transfer, you do not need to complete this form.</p>${renderOnwardTravelPrompt()}<h3 id="save-app-instructions" tabindex="-1">Save this app to your phone</h3><p>iPhone: in Safari, tap Share → Add to Home Screen.<br>Android: in Chrome, open the ⋮ menu → Add to Home screen or Install app.</p><h3>Turn on announcement alerts</h3><p>Open Announcements and tap Enable alerts to receive trip updates.</p><button type="button" class="tools-admin-btn secondary" onclick="setTab('announcements')">Open Announcements</button></details>${renderWelcomeResources()}${offlineGuideCard()}</section>`;
 }
 function refreshLondonPhase(){
   if(!tour)return;
@@ -4065,14 +4084,15 @@ function renderToday() {
     ${renderMobileAdminBar(day)}
     <div class="today-hero${todayHeroImage(day.number) ? " has-image" : ""}"${todayHeroImage(day.number) ? ` style="${todayHeroStyle(day.number)}"` : ""}>
       ${builderReviewHeroButton(day)}
-      <div class="today-kicker">${escapeHtml(dateLong(day.date))}</div>
-      <div class="today-title">${escapeHtml(displayDayTitle(day))}</div>
+      <div class="today-kicker">${escapeHtml(guestDayHeading(day))}</div>
+      <div class="today-title">${escapeHtml(displayDayTitle(day))} · Day ${day.number}</div>
       <div class="today-highlights">${escapeHtml(todayHeroHighlights(day.number))}</div>
     </div>
     <div id="today-next-up">${nextUpBannerMarkup(day, nextState)}</div>
     ${renderDepartureCountdown(day)}
     ${renderTodayImportantActions(day)}
     ${todayBriefMarkup(day, note)}
+    ${dayOneNumberingNotice(day)}
     <div class="sec-label">Schedule</div>
     <div class="tl" id="today-timeline">
       ${(day.schedule || []).map((item, index) => {
@@ -4152,6 +4172,7 @@ function renderItineraryDays() {
             </button>
             <div class="i-panel">
               <div class="i-panel-inner">
+                ${dayOneNumberingNotice(day)}
                 ${itineraryPeriodMarkup(day)}
                 ${moulinRougeMenuChoiceLookupCard(day)}
                 ${cityGuidesSection(day)}
