@@ -137,6 +137,16 @@ check(deviceSummary.breakdown.some(r=>r.label==='device:iPhone' && r.count===1),
 check(deviceSummary.breakdown.some(r=>r.label==='country:Unknown'),'Untrusted country header ignored');
 check(!JSON.stringify(deviceSummary).includes('private marker'),'Raw user agent not retained');
 
+check((await request(guest,'resetAnalytics',{})).status===401,'Guests cannot reset analytics');
+check((await request(guest,'restoreAnalytics',{})).status===401,'Guests cannot restore analytics');
+check((await request(admin,'resetAnalytics',{})).status===200,'Admin reset succeeds');
+const resetSummary=(await request(admin,'analyticsSummary')).data;
+check(resetSummary.events.length===0 && resetSummary.breakdown.length===0 && resetSummary.resetAt,'Counters reset with timestamp');
+check(resetSummary.onward.total===1,'Reset preserves guest submissions');
+await request(guest,'trackAnalytics',{event:'visit'});
+check((await request(admin,'analyticsSummary')).data.events[0].count===1,'Tracking resumes after reset');
+check((await request(admin,'restoreAnalytics',{})).status===200,'Archived counts can be restored');
+check((await request(admin,'analyticsSummary')).data.events.find(r=>r.label==='visit').count===2,'Restore retains new counts');
 check(JSON.stringify((await request(admin,'analyticsSummary')).data.onward) === JSON.stringify({total:1,flying:1,eurostar:0,staying:0}), 'Updating a form changes its category without double counting');
 for(const time of ['10:29','10:30'])check((await onwardWrite({...departure,flightTime:time})).status===400,'Complimentary cutoff enforced');
 for(const transferType of ['private','own'])check((await onwardWrite({...departure,flightTime:'07:00',transferType})).status===200,'Earlier independent transfer accepted');

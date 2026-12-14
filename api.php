@@ -10,7 +10,7 @@ require __DIR__ . '/server/packing.php';
 require __DIR__ . '/server/announcement-polish.php';
 
 $getActions = ['getPacking', 'interestSummary', 'session', 'get', 'list', 'analyticsSummary', 'privateFile', 'onwardSummary', 'announcements', 'announcementMedia', 'announcementPhoto', 'announcementPushKey'];
-$postActions = ['polishAnnouncement', 'savePacking', 'interestMine', 'interestSave', 'login', 'logout', 'lockAdmin', 'set', 'delete', 'uploadPhoto', 'trackAnalytics', 'photoFeedback', 'resourcePreview', 'announcementUploadMedia', 'announcementPublish', 'announcementDelete', 'announcementSubscribe', 'announcementUnsubscribe', 'announcementRetry'];
+$postActions = ['resetAnalytics', 'restoreAnalytics', 'polishAnnouncement', 'savePacking', 'interestMine', 'interestSave', 'login', 'logout', 'lockAdmin', 'set', 'delete', 'uploadPhoto', 'trackAnalytics', 'photoFeedback', 'resourcePreview', 'announcementUploadMedia', 'announcementPublish', 'announcementDelete', 'announcementSubscribe', 'announcementUnsubscribe', 'announcementRetry'];
 if (!in_array($action, $method === 'GET' ? $getActions : $postActions, true)) {
     respond(['error' => 'Unknown action or method.'], 405);
 }
@@ -162,6 +162,33 @@ if ($action === 'onwardSummary') {
     requireAdmin();
     respond(onwardSummary());
 }
+// Keep a recoverable snapshot when starting a new measurement period.
+$db->exec('CREATE TABLE IF NOT EXISTS analytics_archives (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, payload TEXT NOT NULL, restored INTEGER NOT NULL DEFAULT 0)');
+if (in_array($action, ['resetAnalytics', 'restoreAnalytics'], true)) {
+    requireAdmin();
+    $db->beginTransaction();
+    try {
+        if ($action === 'resetAnalytics') {
+            $payload = [];
+            foreach (['analytics_counts', 'analytics_breakdown'] as $table) $payload[$table] = $db->query("SELECT * FROM $table")->fetchAll(PDO::FETCH_ASSOC);
+            $db->prepare('INSERT INTO analytics_archives(created,payload) VALUES (?,?)')->execute([gmdate('c'), json_encode($payload, JSON_THROW_ON_ERROR)]);
+            $db->exec('DELETE FROM analytics_counts');
+            $db->exec('DELETE FROM analytics_breakdown');
+        } else {
+            $archive = $db->query('SELECT * FROM analytics_archives WHERE restored=0 ORDER BY id DESC LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+            if ($archive) {
+                $payload = json_decode($archive['payload'], true, 512, JSON_THROW_ON_ERROR);
+                foreach (['analytics_counts'=>'event', 'analytics_breakdown'=>'label'] as $table=>$column) {
+                    $stmt=$db->prepare("INSERT INTO $table(day,$column,count) VALUES (?,?,?) ON CONFLICT(day,$column) DO UPDATE SET count=count+excluded.count");
+                    foreach ($payload[$table] as $row) $stmt->execute([$row['day'],$row[$column],$row['count']]);
+                }
+                $db->prepare('UPDATE analytics_archives SET restored=1 WHERE id=?')->execute([$archive['id']]);
+            }
+        }
+        $db->commit();
+    } catch (Throwable $error) { $db->rollBack(); throw $error; }
+    respond(['ok'=>true]);
+}
 if ($action === 'analyticsSummary') {
     requireAdmin();
     $rows = $db->query('SELECT event AS label, SUM(count) AS count FROM analytics_counts GROUP BY event ORDER BY count DESC')->fetchAll(PDO::FETCH_ASSOC);
@@ -174,7 +201,7 @@ if ($action === 'analyticsSummary') {
         $onwardPeople += ($record['partySize'] ?? 1) === 2 ? 2 : 1;
     }
     $breakdown = $db->query('SELECT label, SUM(count) AS count FROM analytics_breakdown GROUP BY label ORDER BY count DESC')->fetchAll(PDO::FETCH_ASSOC);
-    respond(['enabled' => !empty($config['analytics_enabled']), 'events' => $rows, 'onward' => $onward, 'onwardPeople' => $onwardPeople, 'breakdown' => $breakdown]);
+    respond(['enabled' => !empty($config['analytics_enabled']), 'events' => $rows, 'onward' => $onward, 'onwardPeople' => $onwardPeople, 'breakdown' => $breakdown, 'resetAt' => $db->query('SELECT created FROM analytics_archives WHERE restored=0 ORDER BY id DESC LIMIT 1')->fetchColumn() ?: null]);
 }
 if ($action === 'photoFeedback') {
     requireAdmin();

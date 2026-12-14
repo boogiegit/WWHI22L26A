@@ -61,7 +61,7 @@ function renderAnalyticsPanel() {
   const list = entries=>entries.map(row=>`<div class="analytics-list-row"><span>${escapeHtml(labels[row.label] || row.label)}</span><strong>${Number(row.count)||0}</strong></div>`).join('');
   const breakdown = remoteAnalyticsCache?.breakdown || [];
 
-  return `<div class="analytics-panel"><div class="analytics-title">Tour activity</div>
+  return `<div class="analytics-panel"><div class="analytics-title">Tour activity</div>${remoteAnalyticsCache?.resetAt ? `<p>Counting since ${escapeHtml(new Date(remoteAnalyticsCache.resetAt).toLocaleString())}. Previous counts are archived.</p>` : ''}
     <div class="tool-card"><div class="tool-body"><div class="analytics-title">Onward travel forms completed</div>
       <div class="analytics-list-row"><span>Unique people/couples</span><strong data-onward-completed>${onward ? Number(onward.total) || 0 : 'Unavailable'}</strong></div>
       ${onward ? `<p>${Number(onward.flying) || 0} flying from Paris · ${Number(onward.eurostar) || 0} Eurostar · ${Number(onward.staying) || 0} staying in Paris.</p>` : ''}
@@ -77,5 +77,18 @@ function renderAnalyticsPanel() {
     ${list(breakdown)}
     <h3>All activity counters</h3>
     ${rows.length ? rows.map(row => `<div class="analytics-list-row"><span>${escapeHtml(row.label)}</span><span>${Number(row.count) || 0}</span></div>`).join('') : '<p>No activity counts available.</p>'}
-    <button class="button secondary" type="button" onclick="refreshUsageAnalytics()">Refresh analytics</button></div>`;
+    <button class="button secondary" type="button" onclick="refreshUsageAnalytics()">Refresh analytics</button><button class="button secondary" type="button" onclick="resetUsageAnalytics()">Start analytics from zero</button>${remoteAnalyticsCache?.resetAt ? '<button class="button secondary" type="button" onclick="restoreUsageAnalytics()">Restore previous counts</button>' : ''}</div>`;
+}
+
+async function resetUsageAnalytics() {
+  if (!confirm('Start analytics from zero? Existing counts will be archived and can be restored. Guest forms and announcements will not change.')) return;
+  await authRequest('resetAnalytics', {});
+  await loadRemoteAnalytics();
+  renderApp();
+}
+async function restoreUsageAnalytics() {
+  if (!confirm('Restore the previous activity counts alongside new activity?')) return;
+  await authRequest('restoreAnalytics', {});
+  await loadRemoteAnalytics();
+  renderApp();
 }

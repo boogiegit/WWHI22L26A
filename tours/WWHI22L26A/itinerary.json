@@ -32,17 +32,22 @@
           {
             "time": "06:00",
             "label": "Luggage collection",
-            "note": "Park Plaza London Riverbank stays booked through Trafalgar: one suitcase per person outside your room. Independently booked Park Plaza London Riverbank guests: bring luggage to the foyer no later than 06:30."
+            "note": "Park Plaza London Riverbank stays booked through Trafalgar: one suitcase per person outside your room. Independently booked Park Plaza London Riverbank guests: bring luggage to the foyer no later than 06:50."
           },
           {
-            "time": "06:30",
+            "time": "06:30–06:50",
             "label": "Meet Brendon, your Travel Director",
-            "note": "Meet Brendon, your Travel Director, in the foyer of Park Plaza London Riverbank at 06:30, before going for breakfast. Bring your luggage and have your passport ready."
+            "note": "Meet Brendon in the foyer of Park Plaza London Riverbank before or after breakfast. Brendon will be available around 06:20–06:30 before breakfast, and 06:50–07:00 afterwards. Everyone must be in the foyer with their luggage and passport at 06:50 to load the coach for our 07:00 departure."
           },
           {
             "time": "06:30",
             "label": "Breakfast available",
             "note": "Breakfast will be served on the first floor. For Park Plaza London Riverbank guests whose booking includes breakfast, whether booked through Trafalgar or independently. This breakfast arrangement does not apply to guests staying elsewhere. We know that 20 minutes is a short time for breakfast, but past guests have preferred this to a box breakfast. Thank you for your understanding."
+          },
+          {
+            "time": "06:50",
+            "label": "Everyone to the foyer — load the coach",
+            "note": "All guests must meet Brendon with luggage and passports, ready to load the coach. Departure is at 07:00."
           },
           {
             "time": "07:00",
@@ -66,9 +71,9 @@
           "hideKindChip": false
         },
         {
-          "time": "06:30",
+          "time": "06:30–06:50",
           "title": "Meet Brendon, your Travel Director",
-          "note": "Meet Brendon, your Travel Director, in the foyer of Park Plaza London Riverbank at 06:30, before going for breakfast. Bring your luggage and have your passport ready.",
+          "note": "Meet Brendon in the foyer of Park Plaza London Riverbank before or after breakfast. Brendon will be available around 06:20–06:30 before breakfast, and 06:50–07:00 afterwards. Everyone must be in the foyer with their luggage and passport at 06:50 to load the coach for our 07:00 departure.",
           "kind": "included",
           "hideKindChip": false
         },
@@ -77,6 +82,13 @@
           "title": "Breakfast available",
           "note": "Breakfast will be served on the first floor. For Park Plaza London Riverbank guests whose booking includes breakfast, whether booked through Trafalgar or independently. This breakfast arrangement does not apply to guests staying elsewhere. We know that 20 minutes is a short time for breakfast, but past guests have preferred this to a box breakfast. Thank you for your understanding.",
           "kind": "meal",
+          "hideKindChip": false
+        },
+        {
+          "time": "06:50",
+          "title": "Everyone to the foyer — load the coach",
+          "note": "All guests must meet Brendon with luggage and passports, ready to load the coach. Departure is at 07:00.",
+          "kind": "transport",
           "hideKindChip": false
         },
         {
