@@ -1402,7 +1402,7 @@ function departureTimeChipMarkup(day) {
   if (!day) return "";
   const timedSchedule = (day.schedule || []).filter((item) => parseScheduleTime(item.time) !== null);
   const dayOneMeeting = day.number === 1 ? timedSchedule.find((item) => /welcome meeting/i.test(item.title || "")) : null;
-  const departure = dayOneMeeting || timedSchedule.find((item) => {
+  const departure = dayOneMeeting || timedSchedule.find((item) => /\bdepart(?:s|ure)?\b/i.test(item.title || "")) || timedSchedule.find((item) => {
     const text = `${item.title || ""} ${item.note || ""}`.toLowerCase();
     return /\b(depart|departure|bags to coach|meet for departure)\b/.test(text);
   }) || timedSchedule.find((item) => {

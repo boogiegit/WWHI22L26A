@@ -482,3 +482,6 @@ at('2026-12-22T16:00:00Z');
 assert.match(vm.runInContext('tomorrowPreviewCard(dayByNumber(2))',context),/Tomorrow — Wednesday/);
 context.Date=RealDate;
 console.log('PASS: visible preparation actions and date-labelled departure preview.');
+
+assert.match(vm.runInContext('departureTimeChipMarkup(dayByNumber(1))',context),/Departure time 07:00/);
+assert.ok(vm.runInContext("announcementText('Please complete https://form.fillout.com/t/example')",context).includes('href="https://form.fillout.com/t/example"'));
