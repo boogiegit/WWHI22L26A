@@ -30,13 +30,13 @@
             "kind": "link"
           }
         ],
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-22.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-22.pdf",
         "seatingPlanLabel": "Seating plan · 22 December",
         "seatingPlanFileLabel": "22 December 2026 · Day 1"
       },
       "4": {
         "links": [],
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-25.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-25.pdf",
         "seatingPlanLabel": "Seating plan · 25 December",
         "seatingPlanFileLabel": "25 December 2026 · Day 4"
       },
@@ -51,7 +51,7 @@
             "kind": "link"
           }
         ],
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-26.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-26.pdf",
         "seatingPlanLabel": "Seating plan · 26 December",
         "seatingPlanFileLabel": "26 December 2026 · Day 5"
       },
@@ -66,43 +66,43 @@
             "kind": "link"
           }
         ],
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-27.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-27.pdf",
         "seatingPlanLabel": "Seating plan · 27 December",
         "seatingPlanFileLabel": "27 December 2026 · Day 6"
       },
       "7": {
         "links": [],
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-28.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-28.pdf",
         "seatingPlanLabel": "Seating plan · 28 December",
         "seatingPlanFileLabel": "28 December 2026 · Day 7"
       },
       "2": {
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-23.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-23.pdf",
         "seatingPlanLabel": "Seating plan · 23 December",
         "seatingPlanFileLabel": "23 December 2026 · Day 2"
       },
       "3": {
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-24.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-24.pdf",
         "seatingPlanLabel": "Seating plan · 24 December",
         "seatingPlanFileLabel": "24 December 2026 · Day 3"
       },
       "8": {
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-29.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-29.pdf",
         "seatingPlanLabel": "Seating plan · 29 December",
         "seatingPlanFileLabel": "29 December 2026 · Day 8"
       },
       "9": {
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-30.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-30.pdf",
         "seatingPlanLabel": "Seating plan · 30 December",
         "seatingPlanFileLabel": "30 December 2026 · Day 9"
       },
       "10": {
-        "seatingPlanUrl": "./seating-plans/seating-2026-12-31.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2026-12-31.pdf",
         "seatingPlanLabel": "Seating plan · 31 December",
         "seatingPlanFileLabel": "31 December 2026 · Day 10"
       },
       "11": {
-        "seatingPlanUrl": "./seating-plans/seating-2027-01-01.pdf",
+        "seatingPlanUrl": "./assets/seating-plans/seating-2027-01-01.pdf",
         "seatingPlanLabel": "Seating plan · 1 January",
         "seatingPlanFileLabel": "1 January 2027 · Day 11"
       }
