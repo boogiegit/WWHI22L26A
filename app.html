@@ -4081,6 +4081,7 @@ function renderToday() {
       <div class="today-title">${escapeHtml(displayDayTitle(day))} · Day ${day.number}</div>
       <div class="today-highlights">${escapeHtml(todayHeroHighlights(day.number))}</div>
     </div>
+    ${todayHeroImage(day.number) === "assets/shared/today-heroes/rome-trevi.jpg" ? '<p style="margin:4px 0 12px;font-size:11px;color:var(--muted)">Photo: <a href="https://commons.wikimedia.org/wiki/File:Front_view_of_the_Trevi_Fountain._Rome,_Italy.jpg" target="_blank" rel="noopener">Mstyslav Chernov</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · Display cropped to fit</p>' : ""}
     <div id="today-next-up">${nextUpBannerMarkup(day, nextState)}</div>
     ${renderDepartureCountdown(day)}
     ${renderTodayImportantActions(day)}

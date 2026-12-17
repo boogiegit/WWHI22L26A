@@ -534,7 +534,7 @@
           "Venice",
           "Rome"
         ],
-        "heroImageId": "rome-01",
+        "heroImageId": "rome-trevi",
         "heroImageDestination": "Rome"
       },
       "guest": {
@@ -545,7 +545,7 @@
           "Lunch",
           "Dinner"
         ],
-        "heroImage": "assets/shared/today-heroes/rome-01.png"
+        "heroImage": "assets/shared/today-heroes/rome-trevi.jpg"
       },
       "schedule": [
         {
@@ -645,7 +645,7 @@
         "routeSegments": [
           "Rome"
         ],
-        "heroImageId": "rome-02",
+        "heroImageId": "rome-01",
         "heroImageDestination": "Rome"
       },
       "guest": {
@@ -656,7 +656,7 @@
           "Lunch",
           "Dinner"
         ],
-        "heroImage": "assets/shared/today-heroes/rome-02.jpg"
+        "heroImage": "assets/shared/today-heroes/rome-01.png"
       },
       "schedule": [
         {
