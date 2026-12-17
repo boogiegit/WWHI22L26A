@@ -14,7 +14,7 @@
     "menus": false,
     "optionalExperiences": true,
     "contacts": true,
-    "seatingPlans": false,
+    "seatingPlans": true,
     "uploads": false,
     "adminContentOverrides": true
   }
