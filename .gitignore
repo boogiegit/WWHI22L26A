@@ -87,3 +87,6 @@ vendor/
 
 # Local handover and generated package manifest.
 /DEPLOYMENT-STATUS.local.txt
+
+# Published seating copies contain guest names; deploy only, never commit.
+/assets/seating-plans/

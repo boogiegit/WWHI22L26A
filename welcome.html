@@ -1290,19 +1290,19 @@
 
 <!-- ══════════════════════════════════════
      SEATING PLAN — UPDATE WHEN READY
-     The dated PDF below is used by both seating-plan buttons.
-     Replace the dated PDF when updating the seating plan.
+     The seating viewer below is used by both seating-plan buttons.
+     It keeps a Back to app button visible above the seating plan.
      ══════════════════════════════════════ -->
 <script>
 (function () {
   // Day 1: Tuesday 22 December 2026.
-  var SEATING_PLAN_URL = "./assets/seating-plans/seating-2026-12-22.pdf";
+  var SEATING_PLAN_URL = "./seating.html";
 
   var topWrap = document.getElementById("seat-btn-wrap");
   if (topWrap) {
     if (SEATING_PLAN_URL) {
       topWrap.innerHTML =
-        '<a class="dep-alert-btn" href="' + SEATING_PLAN_URL + '" target="_blank" rel="noopener">🪑 View Your Seat</a>';
+        '<a class="dep-alert-btn" href="' + SEATING_PLAN_URL + '">🪑 View Your Seat</a>';
     } else {
       topWrap.innerHTML =
         '<button class="dep-alert-btn disabled" type="button" disabled>🪑 Coach Seating Plan</button>' +
@@ -1319,7 +1319,7 @@
           '<div>' +
             '<div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--red);margin-bottom:3px;">Coach Seating Plan</div>' +
             '<div style="font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px;">Find your seat before Tuesday morning</div>' +
-            '<a href="' + SEATING_PLAN_URL + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;padding:10px 18px;border-radius:6px;">View Seating Plan →</a>' +
+            '<a href="' + SEATING_PLAN_URL + '" style="display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;font-size:13px;font-weight:800;padding:10px 18px;border-radius:6px;">View Seating Plan →</a>' +
           '</div>' +
         '</div>';
     } else {
