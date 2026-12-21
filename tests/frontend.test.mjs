@@ -536,3 +536,28 @@ assert.equal(vm.runInContext('colosseumTicketsUnlocked()',context),true);
 assert.ok(vm.runInContext('dayTimelineExtraHtml(dayByNumber(6),{time:"12:45",title:"Arrival for entrance to Colosseum visit"})',context).includes('./colosseum-tickets.html'));
 context.Date=RealDate;
 console.log('PASS: Day 6 Today and Itinerary ticket cards; exact Day 5 Italy-time release.');
+
+// Landing follows unread messages, handles delayed notification fetches and returns to caught-up.
+vm.runInContext("ADMIN_MODE=false;activeTab='announcements';announcementSeen.clear();announcementState.loaded=true;announcementState.items=[{id:103,body:'new'},{id:102,body:'photo'},{id:101,body:'old'}];announcementSeen.add(101);renderApp()",context);
+assert.equal(vm.runInContext('announcementLandingTarget().id',context),102);
+const announcementScreen=document.getElementById('scr-announcements');
+announcementScreen.scrollTop=0;
+Object.defineProperty(announcementScreen,'scrollHeight',{value:1600,configurable:true});
+announcementScreen.getBoundingClientRect=()=>({top:0});
+for (const edge of announcementScreen.querySelectorAll('[data-ann-edge="start"]')) edge.getBoundingClientRect=()=>({top:Number(edge.dataset.annId)*10-announcementScreen.scrollTop});
+context.requestAnimationFrame=callback=>callback();
+vm.runInContext('requestAnnouncementLanding();positionAnnouncementView()',context);
+assert.equal(announcementScreen.scrollTop,1004,'Open first unread, rather than oldest message');
+vm.runInContext('requestAnnouncementLanding(103);positionAnnouncementView()',context);
+assert.equal(announcementScreen.scrollTop,1014,'Notification opens its specific unread message');
+vm.runInContext('requestAnnouncementLanding(104);positionAnnouncementView()',context);
+assert.equal(vm.runInContext('announcementLandingPending',context),true,'Wait for a notification message not yet fetched');
+vm.runInContext('announcementSeen.add(102);announcementSeen.add(103);requestAnnouncementLanding();positionAnnouncementView()',context);
+assert.equal(announcementScreen.scrollTop,1600,'Returning after reading opens caught-up at bottom');
+announcementScreen.scrollTop=300;
+vm.runInContext('syncAnnouncementView()',context);
+assert.equal(announcementScreen.scrollTop,300,'Unchanged refresh allows browsing older messages');
+vm.runInContext('ADMIN_MODE=true;requestAnnouncementLanding();positionAnnouncementView()',context);
+assert.equal(announcementScreen.scrollTop,300,'Admin view does not auto-scroll');
+context.requestAnimationFrame=()=>{};
+console.log('PASS: unread and notification landing, delayed fetch, caught-up bottom and free browsing.');

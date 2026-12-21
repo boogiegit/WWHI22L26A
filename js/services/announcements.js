@@ -6,12 +6,57 @@ function announcementReadId() { try { return Number(localStorage.getItem(ANNOUNC
 const ANNOUNCEMENT_SEEN_KEY='wwhi22l26a-announcements-seen-v2';
 const announcementSeen=new Set();
 try { const ids=JSON.parse(localStorage.getItem(ANNOUNCEMENT_SEEN_KEY)||'[]'); if(Array.isArray(ids))ids.filter(Number.isSafeInteger).forEach(id=>announcementSeen.add(id)); } catch {}
+let announcementLandingPending = true;
+let announcementLandingId = Number(new URLSearchParams(location.search).get('announcement')) || null;
+let announcementPositionObserver = null;
+let stopAnnouncementPositioning = () => {};
+function requestAnnouncementLanding(id = null) {
+  announcementLandingPending = true;
+  announcementLandingId = Number(id) || null;
+}
+function announcementLandingTarget() {
+  const unread = announcementState.items.filter(item => !announcementSeen.has(Number(item.id))).sort((a,b)=>Number(a.id)-Number(b.id));
+  return unread.find(item=>Number(item.id)===announcementLandingId) || unread[0] || null;
+}
+function positionAnnouncementView() {
+  if (ADMIN_MODE || activeTab !== 'announcements' || !announcementState.loaded || !announcementLandingPending) return;
+  const screen = document.getElementById('scr-announcements');
+  if (!screen || (announcementLandingId && !announcementState.items.some(item => Number(item.id) === announcementLandingId))) return;
+  announcementLandingPending = false;
+  const item = announcementLandingTarget();
+  const id = item ? Number(item.id) : null;
+  announcementLandingId = null;
+  stopAnnouncementPositioning();
+  let following = true;
+  const position = () => {
+    if (!following || !screen.isConnected || activeTab !== 'announcements' || ADMIN_MODE) return;
+    const target = id ? screen.querySelector(`[data-ann-edge="start"][data-ann-id="${id}"]`) : null;
+    if (target) screen.scrollTop += target.getBoundingClientRect().top - screen.getBoundingClientRect().top - 16;
+    else screen.scrollTop = screen.scrollHeight;
+  };
+  // Keep the chosen message in place as photos load; let the guest scroll freely.
+  const events = ['wheel','touchstart','pointerdown','keydown'];
+  const stop = () => {
+    following = false;
+    announcementPositionObserver?.disconnect();
+    for (const event of events) screen.removeEventListener(event, stop);
+  };
+  stopAnnouncementPositioning = stop;
+  for (const event of events) screen.addEventListener(event,stop,{once:true,passive:true});
+  requestAnimationFrame(position);
+  if (typeof ResizeObserver !== 'undefined') {
+    announcementPositionObserver = new ResizeObserver(position);
+    const feed = document.getElementById('ann-feed');
+    if (feed) announcementPositionObserver.observe(feed);
+  }
+}
 function announcementUnread() { return announcementState.items.filter(item => !announcementSeen.has(Number(item.id))).length; }
 function markAnnouncementSeen(id) {
-  if(ADMIN_MODE || activeTab!=='announcements' || document.hidden || !announcementState.items.some(item=>Number(item.id)===id))return;
+  if(ADMIN_MODE || activeTab!=='announcements' || document.hidden || announcementSeen.has(id) || !announcementState.items.some(item=>Number(item.id)===id))return;
   announcementSeen.add(id);
   try {localStorage.setItem(ANNOUNCEMENT_SEEN_KEY,JSON.stringify([...announcementSeen].slice(-2000)));}catch{}
   updateAnnouncementReadStatus();
+  if (!announcementUnread()) { requestAnnouncementLanding(); positionAnnouncementView(); }
 }
 function updateAnnouncementReadStatus(){
   const count=announcementUnread(), status=document.getElementById('ann-read-status');
@@ -118,6 +163,7 @@ function syncAnnouncementView() {
   const s=announcementState;
 
   const feed=document.getElementById('ann-feed'); const signature=JSON.stringify([s.loaded,s.items,s.error,ADMIN_MODE]); if(feed && feed.dataset.signature!==signature){feed.innerHTML=announcementCards();feed.dataset.signature=signature;observeAnnouncementReading();} updateAnnouncementReadStatus();
+  positionAnnouncementView();
   const hint=document.getElementById('ann-alert-hint'); if(hint) hint.textContent=announcementAlertHint();
   const button=document.getElementById('ann-alert-button'); if(button) button.textContent=s.subscribed?'Turn alerts off':'Enable alerts';
   const delivery=document.getElementById('ann-delivery'); if(delivery) delivery.textContent=announcementDeliveryText();
@@ -127,7 +173,11 @@ async function refreshAnnouncements(manual=false) {
   if(!USE_REMOTE_STORAGE) { announcementState.loaded=true; syncAnnouncementView(); return; }
   try {
     const data=await authRequest('announcements');
-    announcementState.items=Array.isArray(data.items)?data.items:[]; announcementState.loaded=true; announcementState.error='';
+    const previousIds = new Set(announcementState.items.map(item=>Number(item.id)));
+    const incoming = Array.isArray(data.items)?data.items:[];
+    if (!ADMIN_MODE && activeTab==='announcements' && incoming.some(item=>!previousIds.has(Number(item.id))) && !announcementLandingPending) requestAnnouncementLanding();
+    if (announcementLandingId && !incoming.some(item=>Number(item.id)===announcementLandingId)) announcementLandingId=null;
+    announcementState.items=incoming; announcementState.loaded=true; announcementState.error='';
     announcementState.pushAvailable=!!data.pushAvailable; announcementState.delivery=data.delivery || null;
     if(manual) announcementStatus('Announcements are up to date.');
     syncAnnouncementView();
@@ -194,7 +244,7 @@ async function startAnnouncements() {
         if(sub && token) { await authRequest('announcementSubscribe',{endpoint:sub.endpoint,token}); announcementState.subscribed=true; syncAnnouncementView(); }
       } catch {}
     }).catch(()=>{});
-    navigator.serviceWorker.addEventListener('message',event=>{ if(event.data?.type==='announcements') { if(event.data.open)setTab('announcements'); refreshAnnouncements(); } });
+    navigator.serviceWorker.addEventListener('message',event=>{ if(event.data?.type==='announcements') { if(event.data.open)setTab('announcements',event.data.id); refreshAnnouncements(); } });
   }
   setInterval(async()=>{
     if(document.visibilityState==='hidden' || announcementState.busy) return;
