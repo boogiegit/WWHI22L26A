@@ -1149,8 +1149,7 @@ function fullDayUnlockInfo(day) {
 }
 
 function colosseumTicketsUnlockTime() {
-  const startDate = tour?.meta?.startDate || "2026-08-27";
-  return new Date(`${startDate}T20:00:00`);
+  return new Date("2026-12-26T00:00:00+01:00");
 }
 
 function pantheonTicketsUnlockTime() {
@@ -1171,7 +1170,7 @@ function colosseumTicketsUnlocked() {
 }
 
 function colosseumTicketsLockText() {
-  return `Locked until ${colosseumTicketsUnlockTime().toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`;
+  return "Available from Day 5 · Saturday 26 December, midnight Italy time.";
 }
 
 function ctaIconMarkup(locked = false) {
@@ -1562,7 +1561,7 @@ function colosseumTicketsCard(compact = false) {
     <div class="pantheon-ticket-card ${compact ? "compact" : ""} ${unlocked ? "" : "locked"}">
       <div class="pantheon-ticket-kicker">Rome · Colosseum</div>
       <div class="pantheon-ticket-title">Colosseum tickets</div>
-      <div class="pantheon-ticket-body">${unlocked ? "Tap to find your Colosseum ticket by name, then open your QR code for entry." : colosseumTicketsLockText()}</div>
+      <div class="pantheon-ticket-body">${unlocked ? "12:45 Colosseum visit · Find your name and open your complete ticket. Save the PDF or take a screenshot before arrival." : colosseumTicketsLockText()}</div>
       <div class="pantheon-ticket-actions">
         ${unlocked
           ? `<a class="pantheon-ticket-btn" href="./colosseum-tickets.html" target="_blank" rel="noopener" onclick="trackAnalytics('document:open')">Open Colosseum Tickets</a>`
@@ -1915,6 +1914,7 @@ const SCHEDULE_MAP_LINKS = [
 ];
 
 function dayTimelineExtraHtml(day, item) {
+  if (day?.number === 6 && /arrival.*colosseum/i.test(String(item?.title || ""))) return colosseumTicketsCard(true);
   if (day?.number === 7 && /^depart rome$/i.test(String(item?.title || '').trim())) return '';
   const scheduleMap = SCHEDULE_MAP_LINKS.find(map=>map.day===day?.number && map.title.test(String(item?.title || '').trim()));
   if (scheduleMap) return `<div class="lucerne-extra"><div class="lucerne-extra-row"><a class="lucerne-map-pill" href="https://www.google.com/maps/d/u/0/edit?mid=${escapeHtml(scheduleMap.mid)}&amp;usp=sharing" target="_blank" rel="noopener">${escapeHtml(scheduleMap.label)}</a></div></div>`;
@@ -4168,6 +4168,7 @@ function renderItineraryDays() {
               <div class="i-panel-inner">
                 ${dayOneNumberingNotice(day)}
                 ${itineraryPeriodMarkup(day)}
+                ${day.number === 6 ? colosseumTicketsCard(true) : ""}
                 ${moulinRougeMenuChoiceLookupCard(day)}
                 ${cityGuidesSection(day)}
                 ${renderDayContentAdminEditor(day)}

@@ -13,7 +13,7 @@ const runtime = fs.mkdtempSync(path.join(root, 'tests/.runtime/run-'));
 const site = path.join(runtime, 'site');
 fs.mkdirSync(path.join(site, 'server'), { recursive: true });
 fs.mkdirSync(path.join(runtime, 'internal'), { recursive: true });
-for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
+for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/colosseum.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
   fs.mkdirSync(path.dirname(path.join(site, file)), { recursive: true });
   fs.copyFileSync(path.join(root, file), path.join(site, file));
 }
@@ -28,7 +28,7 @@ await php.mount('/site', createNodeFsMountHandler(site));
 let checks = 0;
 function check(value, label) { assert.ok(value, label); checks++; }
 // Parse PHP using PHP itself. No original operational data is used by this test site.
-for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
+for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/colosseum.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
   const result = await php.run({ code: `<?php token_get_all(file_get_contents(${JSON.stringify('/site/' + file)}), TOKEN_PARSE); echo 'ok';` });
   if (result.text !== 'ok' || result.errors) console.log('PHP parser diagnostic:', result.errors || result.text);
   check(result.text === 'ok' && !result.errors, `PHP syntax: ${file}`);
@@ -439,5 +439,24 @@ await request(announcer,'announcementDelete',{id:clip.data.id});
 check((await request(reader,'announcementMedia',undefined,{query:{id:clip.data.id}})).status===404,'Removing announcement revokes clip');
 result=await request(reader,'polishAnnouncement',{text:'Meet at 17:00.'});check(result.status===401,'Guests cannot use paid polishing');
 result=await request(announcer,'polishAnnouncement',{text:'Meet at 17:00.'});check(result.status===503,'Unconfigured polishing cannot call external service');
+// Colosseum release applies to anonymous list, PDF and image requests.
+const ticketId='a'.repeat(24);
+fs.mkdirSync(path.join(site,'colosseum-tickets'),{recursive:true});
+fs.writeFileSync(path.join(site,'colosseum-tickets/index.json'),JSON.stringify([{id:ticketId,name:'Synthetic Guest'}]));
+fs.writeFileSync(path.join(site,'colosseum-tickets',ticketId+'.pdf'),'%PDF-synthetic');
+fs.writeFileSync(path.join(site,'colosseum-tickets',ticketId+'.jpg'),'synthetic image');
+const ticketSource=fs.readFileSync(path.join(root,'server/colosseum.php'),'utf8');
+const ticketBoundary=await php.run({code:`<?php require '/site/server/colosseum.php';echo json_encode([colosseumTicketsAvailable(strtotime('2026-12-25T22:59:59Z')),colosseumTicketsAvailable(strtotime('2026-12-25T23:00:00Z'))]);`});
+check(ticketBoundary.text==='[false,true]','Tickets release exactly at Day 5 midnight Rome time');
+fs.writeFileSync(path.join(site,'server/colosseum.php'),ticketSource.replace('colosseumTicketsAvailable(time())','colosseumTicketsAvailable(strtotime("2026-12-25T22:59:59Z"))'));
+for(const action of ['colosseumTickets','colosseumTicket']) {
+  const locked=await request({},action,undefined,{query:{id:ticketId,format:'image'}});
+  check(locked.status===423&&!JSON.stringify(locked.data).includes('Synthetic Guest'),'Before release no names or tickets are disclosed');
+}
+fs.writeFileSync(path.join(site,'server/colosseum.php'),ticketSource.replace('colosseumTicketsAvailable(time())','colosseumTicketsAvailable(strtotime("2026-12-25T23:00:00Z"))'));
+check((await request({},'colosseumTickets')).data.items[0].name==='Synthetic Guest','Names available after release');
+for(const format of ['pdf','image'])check((await request({},'colosseumTicket',undefined,{query:{id:ticketId,format}})).status===200,'Ticket format available after release: '+format);
+check((await request({},'colosseumTicket',undefined,{query:{id:'../server/config.local.php'}})).status===404,'Ticket paths cannot be supplied');
+check((await request({},'colosseumTicket',undefined,{query:{id:'b'.repeat(24)}})).status===404,'Only indexed tickets are served');
 php.exit();
 console.log(`PASS: ${checks} PHP/API, permissions, privacy, exclusion and JavaScript syntax checks.`);

@@ -526,3 +526,13 @@ assert.equal(vm.runInContext('announcementState.items[0].id',context),104,'Guest
 vm.runInContext('ADMIN_MODE=true;renderApp()',context);
 assert.equal(document.querySelector('#ann-feed .ann-card h2').textContent,'New arrival','Admin keeps newest first');
 console.log('PASS: guest announcement messages, photos and links append in publication order; admin ordering preserved.');
+
+at('2026-12-25T22:59:59Z');
+assert.equal(vm.runInContext('colosseumTicketsUnlocked()',context),false);
+assert.ok(vm.runInContext('dayTimelineExtraHtml(dayByNumber(6),{time:"12:45",title:"Arrival for entrance to Colosseum visit"})',context).includes('Colosseum Tickets Locked'));
+assert.ok(vm.runInContext('renderItineraryDays()',context).includes('Colosseum Tickets Locked'));
+at('2026-12-25T23:00:00Z');
+assert.equal(vm.runInContext('colosseumTicketsUnlocked()',context),true);
+assert.ok(vm.runInContext('dayTimelineExtraHtml(dayByNumber(6),{time:"12:45",title:"Arrival for entrance to Colosseum visit"})',context).includes('./colosseum-tickets.html'));
+context.Date=RealDate;
+console.log('PASS: Day 6 Today and Itinerary ticket cards; exact Day 5 Italy-time release.');

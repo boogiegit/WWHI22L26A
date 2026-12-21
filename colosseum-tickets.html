@@ -11,7 +11,7 @@
 * { box-sizing:border-box; }
 body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
 .wrap { max-width:760px; margin:0 auto; padding:calc(var(--safe-top) + 14px) 12px 28px; }
-.top { display:flex; align-items:center; gap:12px; margin:0 -12px 18px; padding:12px 14px 14px; background:var(--card); border-bottom:1px solid var(--rule); border-top:3px solid var(--red); }
+.top { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:12px; margin:0 -12px 18px; padding:12px 14px 14px; background:var(--card); border-bottom:1px solid var(--rule); border-top:3px solid var(--red); }
 .back { color:var(--red); text-decoration:none; font-weight:900; font-size:14px; }
 .top-title { font-size:20px; font-weight:900; letter-spacing:-.03em; }
 .card { background:var(--card); border:1px solid var(--rule); border-top:3px solid var(--red); padding:18px; box-shadow:0 16px 34px rgba(0,0,0,.04); }
@@ -50,7 +50,9 @@ iframe { width:100%; height:min(76vh,720px); border:1px solid var(--rule); backg
   <section class="card">
     <div class="kicker">Rome · Colosseum</div>
     <h1>Find Your Colosseum Ticket</h1>
-    <p>Search your name, or open the ticket list and tap your name. Your ticket will open below with the QR code ready to save or screenshot.</p>
+    <p>Search your name, or open the ticket list and tap your name. Your complete ticket will open below, ready to save or screenshot.</p>
+    <p id="ticket-status" role="status">Checking ticket availability…</p>
+    <div id="ticket-controls" hidden>
     <input id="q" type="search" autocomplete="name" placeholder="Type your name" aria-label="Type your name">
     <div class="actions"><button type="button" id="searchBtn">Find Ticket</button><button class="secondary" type="button" id="clearBtn">Clear</button></div>
     <div id="results" class="results"></div>
@@ -59,112 +61,61 @@ iframe { width:100%; height:min(76vh,720px); border:1px solid var(--rule); backg
         <div><div class="pass-title" id="passName"></div><div class="ticket-meta" id="passMeta"></div></div>
         <a class="button" id="openPass" href="#" target="_blank" rel="noopener">Open PDF</a>
       </div>
-      <iframe id="passFrame" title="Colosseum ticket QR code"></iframe>
-      <div class="small">Show this QR code at the Colosseum entrance. You can also open the PDF and save it or take a screenshot.</div>
+      <img id="passImage" alt="Your complete Colosseum ticket" style="display:block;width:100%;max-height:calc(100svh - 150px);object-fit:contain;background:white">
+      <div class="small">Your complete ticket is shown above. Take a screenshot with the barcode clearly visible, or tap Open PDF to save the original. Bring your identity document.</div>
     </div>
     <div id="groups"></div>
+    </div>
   </section>
 </div>
 <script>
-function safeText(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function validateTickets(items) {
-  if (!Array.isArray(items)) throw new Error('Invalid ticket list');
-  return items.map(item => {
-    const file = String(item.file || '');
-    if (file && (!file.startsWith("colosseum-tickets/") || file.includes('..') || !/\.pdf$/i.test(file))) throw new Error('Invalid ticket path');
-    return { ...item, file, name: String(item.name || ''), first: String(item.first || ''), last: String(item.last || ''), code: String(item.code || '') };
-  });
+let tickets = [];
+const q=document.getElementById('q'), results=document.getElementById('results'), groups=document.getElementById('groups'), pass=document.getElementById('pass');
+const status=document.getElementById('ticket-status');
+function norm(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+function showTicket(item){
+  document.getElementById('passName').textContent=item.name;
+  document.getElementById('passMeta').textContent='Sunday 27 December · Entry 13:00 · Meet at 12:45';
+  const url='./api.php?action=colosseumTicket&id='+encodeURIComponent(item.id);
+  document.getElementById('openPass').href=url;
+  const image=document.getElementById('passImage');
+  image.onerror=()=>{status.textContent='Could not load the ticket. Check your connection and try again.';};
+  image.src=url+'&format=image';
+  pass.classList.add('show');pass.scrollIntoView({behavior:'smooth',block:'start'});
 }
-
-const UNLOCK_AT = new Date("2026-06-04T20:00:00");
-function isUnlocked() { return new Date() >= UNLOCK_AT; }
-function lockText() {
-  return UNLOCK_AT.toLocaleString("en-GB", { weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
-}
-if (!isUnlocked()) {
-  document.querySelector(".wrap").innerHTML = `
-    <div class="top"><a class="back" href="./app.html">‹ Back</a><div class="top-title">Colosseum Tickets</div></div>
-    <section class="lock-panel">
-      <div class="kicker">Rome · Colosseum</div>
-      <h1 class="lock-title">Tickets locked</h1>
-      <p>Colosseum tickets will be available after Day 1 at 8:00 p.m.</p>
-      <div class="lock-time">Opens ${lockText()}</div>
-    </section>`;
-  throw new Error("Colosseum tickets locked");
-}
-let TICKETS = [];
-const q = document.getElementById("q");
-const results = document.getElementById("results");
-const groups = document.getElementById("groups");
-const pass = document.getElementById("pass");
-const passName = document.getElementById("passName");
-const passMeta = document.getElementById("passMeta");
-const passFrame = document.getElementById("passFrame");
-const openPass = document.getElementById("openPass");
-function norm(value) { return String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
-function escapeHtml(value) { return String(value || "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", "\"":"&quot;", "'":"&#39;" }[char])); }
-function sorted(items) { return [...items].sort((a,b) => a.name.localeCompare(b.name)); }
-function showTicket(item) {
-  passName.textContent = item.name;
-  passMeta.textContent = `Pass ${safeText(item.code)}`;
-  passFrame.src = `${item.file}#toolbar=0&navpanes=0&view=FitH`;
-  openPass.href = item.file;
-  pass.classList.add("show");
-  pass.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-function rowMarkup(item, index) {
-  return `<div class="ticket-row"><div><div class="ticket-name">${escapeHtml(item.name)}</div><div class="ticket-meta"><span class="ticket-code">${escapeHtml(item.code)}</span></div></div><button class="open-btn" type="button" data-ticket-index="${index}">Open →</button></div>`;
-}
-function bindRows(root, items) {
-  [...root.querySelectorAll("[data-ticket-index]")].forEach((button) => button.addEventListener("click", () => showTicket(items[Number(button.dataset.ticketIndex)])));
-}
-function renderGroup() {
-  const items = sorted(TICKETS);
-  groups.innerHTML = `<details open><summary>Colosseum Tickets · ${items.length} tickets</summary>${items.map(rowMarkup).join("")}</details>`;
-  bindRows(groups, items);
-}
-function renderMatches(matches) {
-  pass.classList.remove("show");
-  passFrame.removeAttribute("src");
-  if (!matches.length) {
-    results.innerHTML = `<div class="empty">No ticket found. Try first name and surname together, or open the ticket list below.</div>`;
-    return;
+function rows(root,items){
+  root.replaceChildren();
+  for(const item of items){
+    const row=document.createElement('div');row.className='ticket-row';
+    const name=document.createElement('div');name.className='ticket-name';name.textContent=item.name;
+    const button=document.createElement('button');button.type='button';button.className='open-btn';button.textContent='Open ticket';button.setAttribute('aria-label','Open ticket for '+item.name);button.onclick=()=>showTicket(item);
+    row.append(name,button);root.append(row);
   }
-  results.innerHTML = matches.map(rowMarkup).join("");
-  bindRows(results, matches);
 }
-function search() {
-  const term = norm(q.value);
-  if (term.length < 2) {
-    results.innerHTML = `<div class="empty">Please type at least two letters, or open the ticket list below.</div>`;
-    return;
-  }
-  const parts = term.split(" ").filter(Boolean);
-  renderMatches(sorted(TICKETS.filter((item) => parts.every((part) => norm(`${safeText(item.name)} ${safeText(item.code)}`).includes(part)))));
+function search(){
+  pass.classList.remove('show');document.getElementById('passImage').removeAttribute('src');
+  const parts=norm(q.value).split(' ').filter(Boolean);
+  if(norm(q.value).length<2){results.textContent='Type at least two letters, or open the name list below.';return;}
+  const matches=tickets.filter(item=>parts.every(part=>norm(item.name).includes(part)));
+  rows(results,matches);if(!matches.length)results.textContent='No ticket found. Try your first name or surname.';
 }
-document.getElementById("searchBtn").addEventListener("click", search);
-document.getElementById("clearBtn").addEventListener("click", () => {
-  q.value = "";
-  results.innerHTML = `<div class="empty">Type your name, or open the ticket list below.</div>`;
-  pass.classList.remove("show");
-  passFrame.removeAttribute("src");
-});
-q.addEventListener("keydown", (event) => { if (event.key === "Enter") search(); });
-q.addEventListener("input", () => {
-  if (norm(q.value).length >= 2) search();
-  if (!norm(q.value)) results.innerHTML = `<div class="empty">Type your name, or open the ticket list below.</div>`;
-});
-fetch("./colosseum-tickets/index.json?v=4")
-  .then((response) => { if (!response.ok) throw new Error('unavailable'); return response.json(); })
-  .then((items) => {
-    TICKETS = validateTickets(items);
-    results.innerHTML = `<div class="empty">Type your name, or open the ticket list below.</div>`;
-    renderGroup();
-    q.focus();
-  })
-  .catch(() => {
-    results.innerHTML = `<div class="empty">Tickets are unavailable. Sign in through the main app or ask your travel director for access.</div>`;
-  });
+document.getElementById('searchBtn').onclick=search;
+document.getElementById('clearBtn').onclick=()=>{q.value='';search();q.focus();};
+q.addEventListener('input',search);q.addEventListener('keydown',event=>{if(event.key==='Enter')search();});
+async function loadTickets(){
+  try{
+    const response=await fetch('./api.php?action=colosseumTickets',{cache:'no-store'});
+    const data=await response.json();
+    if(data.locked){status.textContent='Tickets are locked until Day 5: Saturday 26 December, midnight Italy time.';setTimeout(loadTickets,60000);return;}
+    if(!response.ok||!Array.isArray(data.items))throw Error('unavailable');
+    tickets=data.items.filter(item=>/^[a-f0-9]{24}$/.test(item.id)&&typeof item.name==='string').sort((a,b)=>a.name.localeCompare(b.name));
+    status.textContent='Select your own name. Tickets are for Sunday 27 December at 13:00.';
+    document.getElementById('ticket-controls').hidden=false;
+    const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('div');
+    summary.textContent='Choose your name · '+tickets.length+' tickets';details.append(summary,list);rows(list,tickets);groups.replaceChildren(details);search();
+  }catch{status.textContent='Tickets are unavailable. Please check your connection and reload this page.';}
+}
+loadTickets();
 </script>
 </body>
 </html>
