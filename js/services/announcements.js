@@ -58,7 +58,9 @@ function announcementText(text) {
 function announcementCards() {
   if (!announcementState.loaded) return `<p class="ann-empty">${escapeHtml(announcementState.error || 'Loading announcements…')}</p>`;
   if (!announcementState.items.length) return '<div id="ann-read-status">'+(ADMIN_MODE?'':announcementCaughtUp())+'</div>';
-  return announcementState.items.map(item => `<article class="ann-card"><span data-ann-edge="start" data-ann-id="${Number(item.id)}" style="display:block;height:1px"></span>
+  // Publication IDs keep text, photos and clips in posting order, even within the same second.
+  const items = ADMIN_MODE ? announcementState.items : [...announcementState.items].sort((a,b) => Number(a.id) - Number(b.id));
+  return items.map(item => `<article class="ann-card"><span data-ann-edge="start" data-ann-id="${Number(item.id)}" style="display:block;height:1px"></span>
     <p class="ann-meta">BRENDON · <time datetime="${escapeHtml(item.created)}">${escapeHtml(new Date(item.created).toLocaleString('en-GB', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }))}</time></p>
     <h2>${escapeHtml(item.title)}</h2><div class="ann-body">${announcementText(item.body)}</div>
     ${item.photo && /^\.\/api\.php\?action=announcementPhoto&id=\d+$/.test(item.photo) ? `<a href="${escapeHtml(item.photo)}" target="_blank" rel="noopener"><img class="ann-photo" src="${escapeHtml(item.photo)}" alt="Photo from Brendon for ${escapeHtml(item.title)}" loading="lazy"></a><p><a class="ann-media-link" href="${escapeHtml(item.photo)}&download=1" download>Save photo</a></p>` : ''}

@@ -516,3 +516,13 @@ assert.ok(days[9].guest.heroImage.endsWith('paris-01.jpg'));
 assert.ok(days[10].guest.heroImage.endsWith('paris-03.jpg'));
 assert.ok(days[11].guest.heroImage.endsWith('heading-home.jpg'));
 console.log('PASS: December schedules migrate old admin content, preserve later edits, remove Days 1–4 transfer prompt and use the requested heroes.');
+
+// Guest conversations run oldest to newest regardless of media type or identical timestamps.
+vm.runInContext("ADMIN_MODE=false;activeTab='announcements';announcementState.loaded=true;announcementState.items=[{id:103,title:'Latest link',body:'https://example.com/form',created:'2026-12-21T12:00:00Z'},{id:102,title:'Second photo',body:'',photo:'./api.php?action=announcementPhoto&id=102',created:'2026-12-21T12:00:00Z'},{id:101,title:'First message',body:'Welcome',created:'2026-12-21T11:00:00Z'}];renderApp()",context);
+assert.deepEqual([...document.querySelectorAll('#ann-feed .ann-card h2')].map(el=>el.textContent),['First message','Second photo','Latest link']);
+vm.runInContext("announcementState.items.unshift({id:104,title:'New arrival',body:'Hello',created:'2026-12-21T12:01:00Z'});syncAnnouncementView()",context);
+assert.equal([...document.querySelectorAll('#ann-feed .ann-card h2')].at(-1).textContent,'New arrival');
+assert.equal(vm.runInContext('announcementState.items[0].id',context),104,'Guest rendering does not mutate admin feed order');
+vm.runInContext('ADMIN_MODE=true;renderApp()',context);
+assert.equal(document.querySelector('#ann-feed .ann-card h2').textContent,'New arrival','Admin keeps newest first');
+console.log('PASS: guest announcement messages, photos and links append in publication order; admin ordering preserved.');
