@@ -129,16 +129,16 @@
       "number": 10,
       "optionals": [
         {
-          "experienceId": "la-nouvelle-eve-cabaret-and-dinner",
-          "title": "Paris - La Nouvelle Eve Cabaret Show & Dinner",
-          "description": "Make it a proper Paris night out at La Nouvelle Eve, with dinner, sparkle, feathers, music and the famous French can-can. It is glamorous, playful and exactly the sort of evening people talk about long after the tour ends.",
+          "experienceId": "seine-cruise-and-parisian-icons",
+          "title": "Paris - Seine Cruise & Paris Icons",
+          "description": "Start Paris in style as the city lights up around you. Cruise the Seine past world-famous landmarks, then sweep through the streets by coach for those unforgettable first views of the Eiffel Tower, grand boulevards and glittering Paris icons.",
           "price": {
             "currency": "EUR",
-            "amount": 169
+            "amount": 51
           },
           "sourceDay": 10,
           "technicalDay": 10,
-          "imageUrl": "assets/shared/experiences/la-nouvelle-eve-cabaret-and-dinner.jpg"
+          "imageUrl": "assets/shared/experiences/seine-cruise-and-parisian-icons.jpg"
         }
       ]
     },
@@ -158,16 +158,16 @@
           "imageUrl": "assets/shared/experiences/montmartre-village-and-artists-square.jpg"
         },
         {
-          "experienceId": "seine-cruise-and-parisian-icons",
-          "title": "Paris - Seine Cruise & Paris Icons",
-          "description": "Start Paris in style as the city lights up around you. Cruise the Seine past world-famous landmarks, then sweep through the streets by coach for those unforgettable first views of the Eiffel Tower, grand boulevards and glittering Paris icons.",
+          "experienceId": "la-nouvelle-eve-cabaret-and-dinner",
+          "title": "Paris - La Nouvelle Eve Cabaret Show & Dinner",
+          "description": "Make it a proper Paris night out at La Nouvelle Eve, with dinner, sparkle, feathers, music and the famous French can-can. It is glamorous, playful and exactly the sort of evening people talk about long after the tour ends.",
           "price": {
             "currency": "EUR",
-            "amount": 51
+            "amount": 169
           },
           "sourceDay": 11,
           "technicalDay": 11,
-          "imageUrl": "assets/shared/experiences/seine-cruise-and-parisian-icons.jpg"
+          "imageUrl": "assets/shared/experiences/la-nouvelle-eve-cabaret-and-dinner.jpg"
         }
       ]
     },

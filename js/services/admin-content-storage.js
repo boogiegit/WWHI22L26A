@@ -116,7 +116,7 @@ function getDayContentConfig(dayNumber) {
 }
 
 function saveDayContentConfig(dayNumber, value) {
-  return saveJsonConfig(dayContentKey(dayNumber), dayContentCache, {...value,scheduleRevision:'20261006-fixes'});
+  return saveJsonConfig(dayContentKey(dayNumber), dayContentCache, {...value,scheduleRevision:'20261221-paris'});
 }
 
 function deleteDayContentConfig(dayNumber) {

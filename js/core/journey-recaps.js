@@ -143,12 +143,12 @@ window.EWHI_RECAPS = {
     "subtitle": "From Switzerland to Paris",
     "paragraphs": [
       "We left Lucerne and travelled towards France, with breaks along the way before arriving in Paris for the Seine cruise and Paris icons. It was a day of changing landscapes and anticipation for our final city.",
-      "Guests choosing La Nouvelle Eve Cabaret Show and Dinner continued the evening at the show before returning to the hotel."
+      "We shared an included dinner and visited Trocadéro before returning to the hotel."
     ],
     "highlights": [
       "Journey from Lucerne to Paris.",
       "Seine cruise and Paris icons on arrival.",
-      "Optional La Nouvelle Eve Cabaret Show and Dinner."
+      "Included dinner and Trocadéro."
     ],
     "facts": [],
     "reflections": []
@@ -158,13 +158,13 @@ window.EWHI_RECAPS = {
     "subtitle": "A final full day in Paris",
     "paragraphs": [
       "Our Paris programme offered Montmartre and Artists’ Village for guests taking that experience, alongside included sightseeing and free time for shopping and lunch.",
-      "For those joining the Seine Cruise and Paris Icons experience, the river offered another perspective on the city. An included dinner and visit to Trocadero rounded off our final full day."
+      "The Latin Quarter offered time for Notre Dame, shopping and coffee. Guests choosing La Nouvelle Eve Cabaret Show and Dinner enjoyed a farewell evening at the show."
     ],
     "highlights": [
       "Optional Montmartre and Artists’ Village.",
       "Included Paris sightseeing.",
-      "Optional Seine Cruise and Paris Icons.",
-      "Included dinner and Trocadero."
+      "Latin Quarter and time to visit Notre Dame.",
+      "Optional La Nouvelle Eve Cabaret Show and Dinner."
     ],
     "facts": [],
     "reflections": []

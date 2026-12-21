@@ -181,7 +181,7 @@ const OCTOBER_SCHEDULE_UPDATES = [
   }
 ];
 function applyOctoberScheduleUpdates(day, revision) {
-  if (revision === '20261006-fixes') return;
+  if (['20261006-fixes','20261221-paris'].includes(revision)) return;
   if (day.number === 2) {
     const departure = (day.schedule || []).find(row => row.time === '14:20' && row.title === 'Depart St. Goar');
     if (departure) departure.title = 'Depart Boppard';

@@ -53,11 +53,52 @@ function applyHostContent(config) {
 function applyAdminContentOverrides() {
   applyHostContent(getHostContentConfig());
   (tour.days || []).forEach((day) => {
-    applyDayContent(day, getDayContentConfig(day.number));
-    applyOctoberScheduleUpdates(day, getDayContentConfig(day.number)?.scheduleRevision);
+    const config = getDayContentConfig(day.number);
+    const bundled = JSON.parse(JSON.stringify(day));
+    applyDayContent(day, config);
+    applyOctoberScheduleUpdates(day, config?.scheduleRevision);
+    applyDecemberScheduleUpdates(day, config, bundled);
     (day.optionals || []).forEach((optional) => {
       applyOptionalContent(optional, getOptionalContentConfig(optional.title));
       if (optional.experienceId==='piazzas-and-fountains-of-rome' && getOptionalContentConfig(optional.title)?.contentRevision!=='20261002-details' && optional.price?.amount===55) optional.price.amount=57;
     });
   });
+}
+
+// Apply the requested December changes to older saved admin content as well as
+// bundled content. Later admin saves carry the new revision and remain editable.
+function applyDecemberScheduleUpdates(day, config, bundled) {
+  if (!config || config.scheduleRevision === '20261221-paris') return;
+  if (day.number === 2) {
+    const row = day.schedule.find(item => item.time === '14:20' && /Depart (Boppard|St\. Goar)/.test(item.title));
+    if (row) { row.time = '14:15'; row.title = 'Depart St. Goar'; }
+  }
+  if (day.number === 4) {
+    const row = day.schedule.find(item => /Falciani|Meet for dinner/i.test(item.title));
+    const dinner = bundled.schedule.find(item => /Falciani/i.test(item.title));
+    if (row && dinner) {
+      row.time = dinner.time;
+      row.title = dinner.title;
+      row.meetingPoint = dinner.meetingPoint;
+      row.disableMeetingPoint = false;
+    }
+  }
+  if (day.number === 10) {
+    day.guest.narrative = bundled.guest.narrative;
+    day.guest.meals = bundled.guest.meals;
+    day.schedule = day.schedule.filter(item => !/cabaret|nouvelle eve|show finishes|local coach for hotel/i.test(item.title));
+    const cruise = day.schedule.find(item => /Seine.*cruise/i.test(item.title));
+    if (cruise) { cruise.title = 'Seine Cruise and Paris Icons'; cruise.kind = 'optional'; cruise.note = 'Optional Experience.'; }
+    const dinner = day.schedule.find(item => /included dinner/i.test(item.title));
+    if (dinner) { dinner.kind = 'included'; dinner.note = ''; }
+    else day.schedule.push(bundled.schedule.find(item => /included dinner/i.test(item.title)));
+    if (!day.schedule.some(item => /Trocad[eé]ro/i.test(item.title))) day.schedule.push(bundled.schedule.find(item => /Trocad[eé]ro/i.test(item.title)));
+    if (!day.schedule.some(item => /Arrive hotel/i.test(item.title))) day.schedule.push(bundled.schedule.find(item => /Arrive hotel/i.test(item.title)));
+    day.schedule = day.schedule.filter(Boolean).sort((a,b) => a.time.localeCompare(b.time));
+  }
+  if (day.number === 11) {
+    day.schedule = bundled.schedule;
+    day.guest.narrative = bundled.guest.narrative;
+    day.guest.meals = bundled.guest.meals;
+  }
 }

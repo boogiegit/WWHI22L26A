@@ -255,8 +255,8 @@
           "hideKindChip": false
         },
         {
-          "time": "14:20",
-          "title": "Depart Boppard",
+          "time": "14:15",
+          "title": "Depart St. Goar",
           "note": "",
           "kind": "transport",
           "hideKindChip": false
@@ -418,107 +418,233 @@
         {
           "time": "07:15",
           "title": "Breakfast and bags",
+          "plainNote": "",
           "note": "",
-          "kind": "meal",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "08:15",
           "title": "Depart Innsbruck",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "10:30",
           "title": "Arrive services for comfort stop",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "11:00",
           "title": "Depart",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "13:00",
           "title": "Arrive services for comfort stop",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "14:00",
           "title": "Depart",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "14:25",
+          "title": "Arrive Tronchetto",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "14:30",
-          "title": "Arrive Tronchetto",
-          "note": "",
-          "kind": "transport",
-          "hideKindChip": false
-        },
-        {
-          "time": "14:45",
           "title": "Taxi boats along Grand Canal - \"Gondolas and the Grand Canal\"",
+          "plainNote": "",
           "note": "Optional Experience.",
+          "alertNote": "",
+          "infoBox": "",
           "kind": "optional",
-          "hideKindChip": false
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
-          "time": "15:20",
+          "time": "15:00",
           "title": "Arrive St. Mark's Square",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
-          "time": "15:30",
-          "title": "Gondolas - Harrys Bar",
+          "time": "15:15",
+          "title": "Gondolas - Danieli",
+          "plainNote": "",
           "note": "",
+          "alertNote": "",
+          "infoBox": "",
           "kind": "included",
-          "hideKindChip": false
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "TBC",
           "title": "Free time",
+          "plainNote": "",
           "note": "",
+          "alertNote": "",
+          "infoBox": "",
           "kind": "included",
-          "hideKindChip": false
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
-          "time": "18:30",
-          "title": "Meet for dinner",
+          "time": "18:00",
+          "title": "Meet for Christmas dinner - Restaurant Falciani",
+          "plainNote": "",
           "note": "",
-          "kind": "meal",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": {
+            "label": "Ristorante Falciani",
+            "note": "San Marco 353, 30124 Venezia — just off St. Mark’s Square, beside St. Mark’s Basilica. Meet here for Christmas dinner at 18:00.",
+            "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Ristorante+Falciani%2C+San+Marco+353%2C+30124+Venezia%2C+Italy",
+            "summaryText": "Restaurant location",
+            "distanceText": "Tap Walk there or Open map for directions."
+          },
+          "disableMeetingPoint": false
         },
         {
           "time": "20:15",
           "title": "Motoscafo back to Tronchetto",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "20:45",
           "title": "Arrive Tronchetto",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": false
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         },
         {
           "time": "21:15",
           "title": "Arrive hotel",
+          "plainNote": "",
           "note": "",
-          "kind": "transport",
-          "hideKindChip": true
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": true,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
         }
       ]
     },
@@ -1026,12 +1152,182 @@
           "Lucerne",
           "Paris"
         ],
-        "heroImageId": "paris-03",
+        "heroImageId": "paris-01",
         "heroImageDestination": "Paris"
       },
       "guest": {
         "title": "Lucerne - Paris",
-        "narrative": "Travel from Lucerne to Paris for the Seine cruise and Paris icons, followed by the La Nouvelle Eve cabaret and dinner experience.",
+        "narrative": "Travel from Lucerne to Paris for the Seine Cruise and Paris Icons optional experience, an included dinner and a visit to Trocadéro.",
+        "meals": [
+          "Breakfast",
+          "Lunch",
+          "Dinner"
+        ],
+        "heroImage": "assets/shared/today-heroes/paris-01.jpg"
+      },
+      "schedule": [
+        {
+          "time": "06:15",
+          "title": "Breakfast and Bags",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "07:15",
+          "title": "Depart Lucerne",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "10:15",
+          "title": "Arrive services",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "10:45",
+          "title": "Depart services",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "13:45",
+          "title": "Arrive lunch stop",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "14:30",
+          "title": "Depart services",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "16:30",
+          "title": "Seine Cruise and Paris Icons",
+          "plainNote": "",
+          "note": "Optional Experience.",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "optional",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "18:00",
+          "title": "Paris included dinner at a local restaurant",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        },
+        {
+          "time": "19:30",
+          "title": "Visit Trocadéro",
+          "note": "",
+          "kind": "included",
+          "hideKindChip": false
+        },
+        {
+          "time": "20:30",
+          "title": "Arrive hotel",
+          "plainNote": "",
+          "note": "",
+          "alertNote": "",
+          "infoBox": "",
+          "kind": "included",
+          "hideKindChip": false,
+          "showMyMap": false,
+          "myMapUrl": "",
+          "myMapLabel": "",
+          "meetingPoint": null,
+          "disableMeetingPoint": false
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "date": "2027-01-01",
+      "weekday": "Friday",
+      "hotelId": "hotel-10-renaissance-paris-la-defense",
+      "technical": {
+        "weekday": "Friday",
+        "routeTitle": "Paris Sightseeing and Free Time",
+        "routeSegments": [
+          "Paris",
+          "Montmartre"
+        ],
+        "heroImageId": "paris-03",
+        "heroImageDestination": "Paris"
+      },
+      "guest": {
+        "title": "Paris Sightseeing and Free Time",
+        "narrative": "Enjoy included Paris sightseeing and time in the Latin Quarter, the optional Montmartre and Artists’ Village experience, then the optional La Nouvelle Eve cabaret show and farewell dinner.",
         "meals": [
           "Breakfast",
           "Lunch"
@@ -1040,57 +1336,57 @@
       },
       "schedule": [
         {
-          "time": "06:00",
-          "title": "Breakfast and Bags",
-          "note": "",
-          "kind": "meal",
-          "hideKindChip": false
-        },
-        {
           "time": "07:00",
-          "title": "Depart Lucerne",
-          "note": "",
-          "kind": "transport",
-          "hideKindChip": false
-        },
-        {
-          "time": "10:00",
-          "title": "Arrive services",
-          "note": "",
-          "kind": "transport",
-          "hideKindChip": false
-        },
-        {
-          "time": "10:30",
-          "title": "Depart services",
-          "note": "",
-          "kind": "transport",
-          "hideKindChip": false
-        },
-        {
-          "time": "13:00",
-          "title": "Arrive lunch stop",
-          "note": "",
+          "title": "Breakfast",
           "kind": "meal",
+          "note": "",
           "hideKindChip": false
         },
         {
-          "time": "13:45",
-          "title": "Depart services",
-          "note": "",
+          "time": "08:15",
+          "title": "Depart hotel for included sightseeing",
           "kind": "transport",
-          "hideKindChip": false
-        },
-        {
-          "time": "16:15",
-          "title": "Arrival into Paris for Seine cruise and Paris icons",
           "note": "",
-          "kind": "included",
           "hideKindChip": false
         },
         {
-          "time": "18:00",
-          "title": "Depart for 'La Nouvelle Eve Cabaret and Dinner'",
+          "time": "09:15",
+          "title": "Arrive in the Latin Quarter",
+          "kind": "included",
+          "note": "Included sightseeing and time to visit Notre Dame, browse the shops and enjoy a coffee.",
+          "hideKindChip": false
+        },
+        {
+          "time": "11:30",
+          "title": "Meet for departure from the Latin Quarter",
+          "kind": "transport",
+          "note": "",
+          "hideKindChip": false
+        },
+        {
+          "time": "12:00",
+          "title": "Arrive Montmartre — Montmartre and Artists’ Village",
+          "kind": "optional",
+          "note": "Optional Experience.",
+          "hideKindChip": false
+        },
+        {
+          "time": "14:30",
+          "title": "Depart Montmartre for hotel",
+          "kind": "transport",
+          "note": "",
+          "hideKindChip": false
+        },
+        {
+          "time": "15:00",
+          "title": "Arrive hotel",
+          "kind": "transport",
+          "note": "",
+          "hideKindChip": true
+        },
+        {
+          "time": "17:45",
+          "title": "Depart hotel for La Nouvelle Eve cabaret show and farewell dinner",
           "note": "Optional Experience.",
           "kind": "optional",
           "hideKindChip": false
@@ -1119,90 +1415,6 @@
       ]
     },
     {
-      "number": 11,
-      "date": "2027-01-01",
-      "weekday": "Friday",
-      "hotelId": "hotel-10-renaissance-paris-la-defense",
-      "technical": {
-        "weekday": "Friday",
-        "routeTitle": "Paris Sightseeing and Free Time",
-        "routeSegments": [
-          "Paris",
-          "Montmartre"
-        ],
-        "heroImageId": "paris-01",
-        "heroImageDestination": "Paris"
-      },
-      "guest": {
-        "title": "Paris Sightseeing and Free Time",
-        "narrative": "Discover Paris and Montmartre, with free time, the Seine Cruise and Paris Icons experience and an included dinner.",
-        "meals": [
-          "Breakfast",
-          "Lunch",
-          "Dinner"
-        ],
-        "heroImage": "assets/shared/today-heroes/paris-01.jpg"
-      },
-      "schedule": [
-        {
-          "time": "07:00",
-          "title": "Breakfast",
-          "note": "",
-          "kind": "meal",
-          "hideKindChip": false
-        },
-        {
-          "time": "TBC",
-          "title": "Montmartre and Artists’ Village",
-          "note": "Optional Experience. Timing and meeting point to be confirmed.",
-          "kind": "optional",
-          "hideKindChip": false
-        },
-        {
-          "time": "11:10",
-          "title": "Arrive Arc de Triumph - start Included Sightseeing",
-          "note": "",
-          "kind": "transport",
-          "hideKindChip": false
-        },
-        {
-          "time": "13:30",
-          "title": "Free time for shopping & lunch",
-          "note": "",
-          "kind": "meal",
-          "hideKindChip": false
-        },
-        {
-          "time": "15:30",
-          "title": "Depart for 'Seine Cruise and Parisian Icons'",
-          "note": "Optional Experience.",
-          "kind": "optional",
-          "hideKindChip": false
-        },
-        {
-          "time": "17:30",
-          "title": "Paris Included Dinner",
-          "note": "",
-          "kind": "meal",
-          "hideKindChip": false
-        },
-        {
-          "time": "19:30",
-          "title": "Visit Trocadero",
-          "note": "",
-          "kind": "included",
-          "hideKindChip": false
-        },
-        {
-          "time": "20:45",
-          "title": "Arrive hotel",
-          "note": "",
-          "kind": "transport",
-          "hideKindChip": true
-        }
-      ]
-    },
-    {
       "number": 12,
       "date": "2027-01-02",
       "weekday": "Saturday",
@@ -1213,14 +1425,14 @@
         "routeSegments": [
           "Paris"
         ],
-        "heroImageId": "paris-03",
+        "heroImageId": "heading-home",
         "heroImageDestination": "Paris"
       },
       "guest": {
         "title": "Depart Paris",
         "narrative": "Depart Paris with arranged airport and Eurostar transfers.",
         "meals": [],
-        "heroImage": "assets/shared/today-heroes/paris-03.jpg"
+        "heroImage": "assets/shared/today-heroes/heading-home.jpg"
       },
       "schedule": [
         {

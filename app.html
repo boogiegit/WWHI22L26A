@@ -27,7 +27,7 @@
   <div class="loading">Loading tour app...</div>
 </div>
 <script src="./js/core/utils.js?v=20261118-refinements"></script>
-<script src="./js/core/tour-updates.js?v=20261118-refinements"></script>
+<script src="./js/core/tour-updates.js?v=20261221-paris"></script>
 <script src="./js/core/itinerary-helpers.js?v=20261118-refinements"></script>
 <script src="./js/core/resource-helpers.js?v=20261118-refinements"></script>
 <script src="./js/core/tour-config-helpers.js?v=20261118-refinements"></script>
@@ -37,8 +37,8 @@
 <script src="./js/services/announcements.js?v=20261118-refinements"></script>
 <script src="./js/services/auth.js?v=20261118-refinements"></script>
 <script src="./js/services/storage.js?v=20261118-refinements"></script>
-<script src="./js/services/admin-content-storage.js?v=20261208-city-guides"></script>
-<script src="./js/services/admin-content-overrides.js?v=20261118-refinements"></script>
+<script src="./js/services/admin-content-storage.js?v=20261221-paris"></script>
+<script src="./js/services/admin-content-overrides.js?v=20261221-paris"></script>
 <script src="./js/viewer/document-viewer.js?v=20261118-refinements"></script>
 <script src="./js/maps/map-panel.js?v=20261118-refinements"></script>
 <script src="./js/navigation/navigation.js?v=20261118-refinements"></script>
@@ -46,7 +46,7 @@
 <script src="./js/rendering/travel-director-renderer.js?v=20261118-refinements"></script>
 <script src="./js/services/analytics.js?v=20261214-reset"></script>
 <script src="./js/services/onward-export.js?v=20261118-refinements"></script>
-<script src="./js/core/journey-recaps.js?v=20261118-refinements"></script>
+<script src="./js/core/journey-recaps.js?v=20261221-paris"></script>
 <script src="./js/rendering/experiences-renderer.js?v=20261210-daily"></script>
 <script src="./js/rendering/tools-renderer.js?v=20261118-refinements"></script>
 <script src="./js/rendering/rewards-renderer.js?v=20261118-refinements"></script>
@@ -3350,7 +3350,7 @@ function renderTodayImportantActions(day) {
   const actions = [];
   const startInfoUrl = toolsConfig().startInfoUrl || "";
   const communityUrl = WHATSAPP_COMMUNITY_URL;
-  if ((showOnwardOpeningPrompt || [5,6,7].includes(day.number)) && !onwardTravelOpen) actions.push(renderOnwardTravelActionItem());
+  if (day.number > 4 && (showOnwardOpeningPrompt || [5,6,7].includes(day.number)) && !onwardTravelOpen) actions.push(renderOnwardTravelActionItem());
   if (day.number === 1 && startInfoUrl) {
     actions.push(renderTodayActionItem({
       label: "Start info",
@@ -3371,7 +3371,7 @@ function renderTodayImportantActions(day) {
   const resources = dayResourceButtons(day);
   if (!actions.length && !resources && !onwardTravelOpen) return "";
   return `
-    ${onwardTravelOpen && !startHereOnly() ? renderOnwardTravelForm(loadOnwardTravelDraft()) : ""}
+    ${onwardTravelOpen && day.number > 4 && !startHereOnly() ? renderOnwardTravelForm(loadOnwardTravelDraft()) : ""}
     <section class="today-actions-card">
       <div class="today-actions-head">
         <div class="today-actions-kicker">Important Today</div>

@@ -214,7 +214,7 @@ assert.ok(calls.some(c=>c.options?.body?.includes?.('tab:today')),'Initial Today
 assert.ok(vm.runInContext('renderOnwardTravelForm({partySize:2})',context).includes('both names if travelling as a couple'));
 assert.ok(vm.runInContext('renderOnwardTravelForm({partySize:2})',context).includes('value="2" selected'));
 const days=JSON.parse(fs.readFileSync(path.join(root,'tours/WWHI22L26A/itinerary.json'))).days;
-const expected={2:['06:15|Breakfast and Bags'],3:['13:15|Depart Munich'],4:['07:15|Breakfast and bags','08:15|Depart Innsbruck'],6:["08:00|Arrive Vatican — Inside St. Peter's","10:15|Depart on coach to continue Inside St. Peter's and Legends and Landmarks of Rome","12:45|Arrival for entrance to Colosseum visit"],7:['12:15|Free time and shopping opportunities for leather and gold','14:30|Meet in Piazza Santa Croce (Holy Cross Square) for our included sightseeing walk'],9:['08:00|Depart hotel for Mount Pilatus'],10:['06:00|Breakfast and Bags','EVE|Depart on local coach for hotel'],11:['17:30|Paris Included Dinner']};
+const expected={2:['06:15|Breakfast and Bags'],3:['13:15|Depart Munich'],4:['07:15|Breakfast and bags','08:15|Depart Innsbruck'],6:["08:00|Arrive Vatican — Inside St. Peter's","10:15|Depart on coach to continue Inside St. Peter's and Legends and Landmarks of Rome","12:45|Arrival for entrance to Colosseum visit"],7:['12:15|Free time and shopping opportunities for leather and gold','14:30|Meet in Piazza Santa Croce (Holy Cross Square) for our included sightseeing walk'],9:['08:00|Depart hotel for Mount Pilatus'],10:['06:15|Breakfast and Bags','19:30|Visit Trocadéro'],11:['07:00|Breakfast','08:15|Depart hotel for included sightseeing']};
 for(const [number,rows] of Object.entries(expected))for(const row of rows)assert.ok(days.find(d=>d.number===Number(number)).schedule.some(s=>`${s.time}|${s.title}`===row),row);
 vm.runInContext(`const oldDay={number:3,schedule:[{time:'13:30',title:'Depart'}]}; applyOctoberScheduleUpdates(oldDay); if(oldDay.schedule[0].time!=='13:15')throw Error('Migration'); oldDay.schedule[0].time='13:30';applyOctoberScheduleUpdates(oldDay,'20261002-details');if(oldDay.schedule[0].time!=='13:30')throw Error('New edits must survive');`,context);
 assert.equal(vm.runInContext("timelineItemMatchesMapCity({number:10},{title:'Depart Lucerne'},'lucerne')",context),false);
@@ -231,7 +231,8 @@ vm.runInContext(`localStorage.setItem('tour:EWHI11J26A:keep','original'); localS
 
 vm.runInContext("tour.meta.dayOneReleaseAt='2020-12-21T16:00:00Z'",context);
 
-// An unfinished form survives redraws and reloads without becoming a submission.
+// An unfinished form survives redraws and reloads on a day that offers the form.
+fakeLocation.search="?builderPreview=1&previewDay=5";
 vm.runInContext("clearOnwardTravelDraft(); sessionStorage.removeItem(storageKey('onward-travel-mine')); ADMIN_MODE=false; activeTab='today'; onwardTravelOpen=true; renderApp()",context);
 document.getElementById('onward-name').value='Unfinished synthetic couple';
 document.getElementById('onward-airport').value='';
@@ -253,6 +254,7 @@ mountForm(flight);await vm.runInContext('submitOnwardTravel()',context);
 assert.equal(vm.runInContext('onwardDraft',context),null,'Successful submission clears draft');
 assert.ok(vm.runInContext('loadOnwardTravelDraft().submittedAt',context));
 console.log('PASS: unfinished onward draft survives redraw/reload; timer preserves form; successful submission clears draft.');
+fakeLocation.search='';
 
 vm.runInContext("sessionStorage.setItem(storageKey('onward-travel-draft'),JSON.stringify({name:'Reload synthetic'})); sessionStorage.setItem(storageKey('private-test'),'secret'); localStorage.setItem(storageKey('private-test'),'secret'); onwardDraft=null",context);
 serverRole=null;
@@ -487,3 +489,30 @@ console.log('PASS: visible preparation actions and date-labelled departure previ
 
 assert.match(vm.runInContext('departureTimeChipMarkup(dayByNumber(1))',context),/Departure time 07:00/);
 assert.ok(vm.runInContext("announcementText('Please complete https://form.fillout.com/t/example')",context).includes('href="https://form.fillout.com/t/example"'));
+
+// December schedule edits survive legacy published admin overrides.
+for (const number of [2,4,10,11]) {
+  const bundled=days.find(d=>d.number===number);
+  const config={scheduleRevision:'20261006-fixes',schedule:JSON.parse(JSON.stringify(bundled.schedule))};
+  if(number===2) config.schedule.find(s=>s.title==='Depart St. Goar').time='14:20';
+  if(number===4) config.schedule.find(s=>s.title.includes('Falciani')).meetingPoint=null;
+  if(number===10) config.schedule.push({time:'18:00',title:'Depart for La Nouvelle Eve Cabaret and Dinner'});
+  if(number===11) config.schedule=[{time:'17:30',title:'Paris Included Dinner'}];
+  context.decemberFixture={bundled,config};
+  const migrated=vm.runInContext(`(() => {const {bundled,config}=decemberFixture;const day=JSON.parse(JSON.stringify(bundled));applyDayContent(day,config);applyDecemberScheduleUpdates(day,config,bundled);return day;})()`,context);
+  if(number===2) assert.ok(migrated.schedule.some(s=>s.time==='14:15'&&s.title==='Depart St. Goar'));
+  if(number===4) assert.ok(migrated.schedule.find(s=>s.title.includes('Falciani')).meetingPoint.mapsUrl.includes('San+Marco+353'));
+  if(number===10) assert.ok(!migrated.schedule.some(s=>/cabaret/i.test(s.title)));
+  if(number===11) assert.ok(migrated.schedule.some(s=>s.time==='08:15')&&!migrated.schedule.some(s=>/Included Dinner/.test(s.title)));
+  config.scheduleRevision='20261221-paris';config.schedule=[{time:'09:00',title:'Later admin update'}];
+  const newer=vm.runInContext(`(() => {const {bundled,config}=decemberFixture;const day=JSON.parse(JSON.stringify(bundled));applyDayContent(day,config);applyDecemberScheduleUpdates(day,config,bundled);return day;})()`,context);
+  assert.equal(newer.schedule[0].title,'Later admin update');
+}
+for (let number=1;number<=4;number++) {
+  context.checkDay=days[number-1];
+  assert.ok(!vm.runInContext('renderTodayImportantActions(checkDay)',context).includes('Complete Form'));
+}
+assert.ok(days[9].guest.heroImage.endsWith('paris-01.jpg'));
+assert.ok(days[10].guest.heroImage.endsWith('paris-03.jpg'));
+assert.ok(days[11].guest.heroImage.endsWith('heading-home.jpg'));
+console.log('PASS: December schedules migrate old admin content, preserve later edits, remove Days 1–4 transfer prompt and use the requested heroes.');
