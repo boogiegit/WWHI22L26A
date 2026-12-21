@@ -462,7 +462,9 @@ for (const [day, names] of [[4,['Venice']],[5,['Venice','Rome']],[6,['Rome']],[7
   const links=vm.runInContext(`getCityGuideLinks(${day})`,context);
   assert.deepEqual(Array.from(links,x=>x.title.split(' ')[0]),names);
 }
-assert.equal(vm.runInContext('getCityGuideLinks(1).length',context),0);
+assert.equal(vm.runInContext('getCityGuideLinks(1)[0].url',context),'https://trafalgarmenu.fillout.com/t/dFXwveETgyus');
+assert.ok(vm.runInContext('renderItineraryDays()',context).includes('https://trafalgarmenu.fillout.com/t/dFXwveETgyus'));
+assert.ok(vm.runInContext('cityGuidesSection(dayByNumber(1))',context).includes('https://trafalgarmenu.fillout.com/t/dFXwveETgyus'));
 vm.runInContext('cityGuideCache.set(cityGuideLinksKey(4), JSON.stringify({items:[]}))',context);
 assert.equal(vm.runInContext('getCityGuideLinks(4).length',context),0,'Explicit admin removal remains respected');
 vm.runInContext('cityGuideCache.delete(cityGuideLinksKey(4))',context);
