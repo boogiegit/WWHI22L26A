@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/server/bootstrap.php';
 require __DIR__ . '/server/colosseum.php';
+require __DIR__ . '/server/christmas-dinners.php';
 require __DIR__ . '/server/onward.php';
 require __DIR__ . '/server/resource-preview.php';
 require __DIR__ . '/server/announcement-media.php';
@@ -10,7 +11,7 @@ require __DIR__ . '/server/experience-interest.php';
 require __DIR__ . '/server/packing.php';
 require __DIR__ . '/server/announcement-polish.php';
 
-$getActions = ['colosseumTickets', 'colosseumTicket', 'getPacking', 'interestSummary', 'session', 'get', 'list', 'analyticsSummary', 'privateFile', 'onwardSummary', 'announcements', 'announcementMedia', 'announcementPhoto', 'announcementPushKey'];
+$getActions = ['christmasDinnerChoices', 'colosseumTickets', 'colosseumTicket', 'getPacking', 'interestSummary', 'session', 'get', 'list', 'analyticsSummary', 'privateFile', 'onwardSummary', 'announcements', 'announcementMedia', 'announcementPhoto', 'announcementPushKey'];
 $postActions = ['resetAnalytics', 'restoreAnalytics', 'polishAnnouncement', 'savePacking', 'interestMine', 'interestSave', 'login', 'logout', 'lockAdmin', 'set', 'delete', 'uploadPhoto', 'trackAnalytics', 'photoFeedback', 'resourcePreview', 'announcementUploadMedia', 'announcementPublish', 'announcementDelete', 'announcementSubscribe', 'announcementUnsubscribe', 'announcementRetry'];
 if (!in_array($action, $method === 'GET' ? $getActions : $postActions, true)) {
     respond(['error' => 'Unknown action or method.'], 405);
@@ -20,6 +21,7 @@ if (str_starts_with($action, 'interest')) handleExperienceInterest($action);
 if (str_starts_with($action, 'announcement')) handleAnnouncements($action);
 if ($action === 'polishAnnouncement') handleAnnouncementPolish();
 if (in_array($action, ['colosseumTickets','colosseumTicket'], true)) handleColosseumTickets($action);
+if ($action === 'christmasDinnerChoices') handleChristmasDinnerChoices();
 if ($action === 'session') respond(sessionInfo());
 if ($action === 'resourcePreview') {
     requireAdmin();

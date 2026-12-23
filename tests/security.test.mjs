@@ -13,7 +13,7 @@ const runtime = fs.mkdtempSync(path.join(root, 'tests/.runtime/run-'));
 const site = path.join(runtime, 'site');
 fs.mkdirSync(path.join(site, 'server'), { recursive: true });
 fs.mkdirSync(path.join(runtime, 'internal'), { recursive: true });
-for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/colosseum.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
+for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/colosseum.php', 'server/christmas-dinners.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
   fs.mkdirSync(path.dirname(path.join(site, file)), { recursive: true });
   fs.copyFileSync(path.join(root, file), path.join(site, file));
 }
@@ -28,7 +28,7 @@ await php.mount('/site', createNodeFsMountHandler(site));
 let checks = 0;
 function check(value, label) { assert.ok(value, label); checks++; }
 // Parse PHP using PHP itself. No original operational data is used by this test site.
-for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/colosseum.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
+for (const file of ['api.php', 'admin.php', 'app.html', 'server/announcement-polish.php', 'server/packing.php', 'server/experience-interest.php', 'server/announcement-media.php', 'server/announcements.php', 'server/bootstrap.php', 'server/colosseum.php', 'server/christmas-dinners.php', 'server/onward.php', 'server/resource-preview.php', 'server/config.example.php', 'tests/dev-router.php']) {
   const result = await php.run({ code: `<?php token_get_all(file_get_contents(${JSON.stringify('/site/' + file)}), TOKEN_PARSE); echo 'ok';` });
   if (result.text !== 'ok' || result.errors) console.log('PHP parser diagnostic:', result.errors || result.text);
   check(result.text === 'ok' && !result.errors, `PHP syntax: ${file}`);
@@ -458,5 +458,12 @@ check((await request({},'colosseumTickets')).data.items[0].name==='Synthetic Gue
 for(const format of ['pdf','image'])check((await request({},'colosseumTicket',undefined,{query:{id:ticketId,format}})).status===200,'Ticket format available after release: '+format);
 check((await request({},'colosseumTicket',undefined,{query:{id:'../server/config.local.php'}})).status===404,'Ticket paths cannot be supplied');
 check((await request({},'colosseumTicket',undefined,{query:{id:'b'.repeat(24)}})).status===404,'Only indexed tickets are served');
+fs.mkdirSync(path.join(site,'data'),{recursive:true});
+fs.writeFileSync(path.join(site,'data/christmas-dinners.json'),JSON.stringify({3:[{name:'Test Guest',starter:'Soup',main:'Chicken',dessert:'Cake',email:'must-not-be-shared'}],4:[{name:'Test Guest',menu:'MEAT'}]}));
+const dinner=await request({},'christmasDinnerChoices',undefined,{query:{day:3}});
+check(dinner.status===200&&dinner.data.choices[0].starter==='Soup','Christmas Eve choices available to guests');
+check(!JSON.stringify(dinner.data).includes('must-not-be-shared'),'Only name and selected menu fields are exposed');
+check((await request({},'christmasDinnerChoices',undefined,{query:{day:4}})).data.choices[0].menu==='MEAT','Christmas Day returns selected menu');
+check((await request({},'christmasDinnerChoices',undefined,{query:{day:'../'}})).status===400,'Invalid dinner day rejected');
 php.exit();
 console.log(`PASS: ${checks} PHP/API, permissions, privacy, exclusion and JavaScript syntax checks.`);

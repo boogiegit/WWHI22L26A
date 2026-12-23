@@ -561,3 +561,14 @@ vm.runInContext('ADMIN_MODE=true;requestAnnouncementLanding();positionAnnounceme
 assert.equal(announcementScreen.scrollTop,300,'Admin view does not auto-scroll');
 context.requestAnimationFrame=()=>{};
 console.log('PASS: unread and notification landing, delayed fetch, caught-up bottom and free browsing.');
+
+assert.ok(vm.runInContext('dayTimelineExtraHtml({number:3},{time:"18:20",title:"Meet for included dinner in a local restaurant"})',context).includes('Christmas Eve dinner'));
+assert.ok(vm.runInContext('dayTimelineExtraHtml({number:4},{time:"18:00",title:"Meet for Christmas dinner - Restaurant Falciani"})',context).includes('Christmas Day dinner'));
+assert.ok(!vm.runInContext('dayTimelineExtraHtml({number:3},{time:"07:00",title:"Breakfast"})',context).includes('christmas-menu'));
+context.dinnerFixture=[{name:'René Example',starter:'Soup',main:'Chicken',dessert:'Cake'},{name:'Other Guest',starter:'Salad',main:'Vegetables',dessert:'Fruit'}];
+const dinnerMarkup=vm.runInContext('christmasDinnerResults(dinnerFixture,3,"rene")',context);
+assert.ok(dinnerMarkup.includes('René Example')&&!dinnerMarkup.includes('Other Guest'));
+assert.ok(dinnerMarkup.includes('Soup')&&dinnerMarkup.includes('Chicken')&&dinnerMarkup.includes('Cake')&&dinnerMarkup.includes('screenshot'));
+assert.ok(vm.runInContext('christmasDinnerResults(dinnerFixture,3,"Nobody")',context).includes('No matching name'));
+assert.ok(vm.runInContext('christmasDinnerResults([{name:"<script>",menu:"MEAT"}],4)',context).includes('&lt;script&gt;'));
+console.log('PASS: Christmas dinner placement, course display, accent-insensitive search and safe guest names.');
