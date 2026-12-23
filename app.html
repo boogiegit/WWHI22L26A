@@ -36,7 +36,7 @@
 <script src="./js/core/today-state.js?v=20261118-refinements"></script>
 <script src="./js/services/offline-guide.js?v=20261210-daily"></script>
 <script src="./js/services/experience-interest.js?v=20261210-daily"></script>
-<script src="./js/services/announcements.js?v=20261221-scroll"></script>
+<script src="./js/services/announcements.js?v=20261223-latest"></script>
 <script src="./js/services/auth.js?v=20261118-refinements"></script>
 <script src="./js/services/storage.js?v=20261118-refinements"></script>
 <script src="./js/services/admin-content-storage.js?v=20261221-paris"></script>
@@ -4171,6 +4171,7 @@ function renderItineraryDays() {
               <div class="i-panel-inner">
                 ${dayOneNumberingNotice(day)}
                 ${itineraryPeriodMarkup(day)}
+                ${[3,4].includes(day.number) ? christmasDinnerCard(day.number) : ""}
                 ${day.number === 6 ? colosseumTicketsCard(true) : ""}
                 ${moulinRougeMenuChoiceLookupCard(day)}
                 ${cityGuidesSection(day)}

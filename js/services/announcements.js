@@ -14,9 +14,12 @@ function requestAnnouncementLanding(id = null) {
   announcementLandingPending = true;
   announcementLandingId = Number(id) || null;
 }
+function latestAnnouncement() {
+  return announcementState.items.reduce((latest,item)=>!latest || Number(item.id)>Number(latest.id) ? item : latest,null);
+}
 function announcementLandingTarget() {
-  const unread = announcementState.items.filter(item => !announcementSeen.has(Number(item.id))).sort((a,b)=>Number(a.id)-Number(b.id));
-  return unread.find(item=>Number(item.id)===announcementLandingId) || unread[0] || null;
+  const latest = latestAnnouncement();
+  return latest && !announcementSeen.has(Number(latest.id)) ? latest : null;
 }
 function positionAnnouncementView() {
   if (ADMIN_MODE || activeTab !== 'announcements' || !announcementState.loaded || !announcementLandingPending) return;
@@ -50,10 +53,16 @@ function positionAnnouncementView() {
     if (feed) announcementPositionObserver.observe(feed);
   }
 }
-function announcementUnread() { return announcementState.items.filter(item => !announcementSeen.has(Number(item.id))).length; }
+function announcementUnread() {
+  const latest=latestAnnouncement();
+  if(latest && announcementSeen.has(Number(latest.id)))return 0;
+  return announcementState.items.filter(item => !announcementSeen.has(Number(item.id))).length;
+}
 function markAnnouncementSeen(id) {
   if(ADMIN_MODE || activeTab!=='announcements' || document.hidden || announcementSeen.has(id) || !announcementState.items.some(item=>Number(item.id)===id))return;
   announcementSeen.add(id);
+  // Reaching the newest message completes the conversation, including older history.
+  if(Number(latestAnnouncement()?.id)===id) announcementState.items.forEach(item=>announcementSeen.add(Number(item.id)));
   try {localStorage.setItem(ANNOUNCEMENT_SEEN_KEY,JSON.stringify([...announcementSeen].slice(-2000)));}catch{}
   updateAnnouncementReadStatus();
   if (!announcementUnread()) { requestAnnouncementLanding(); positionAnnouncementView(); }

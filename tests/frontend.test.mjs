@@ -539,7 +539,7 @@ console.log('PASS: Day 6 Today and Itinerary ticket cards; exact Day 5 Italy-tim
 
 // Landing follows unread messages, handles delayed notification fetches and returns to caught-up.
 vm.runInContext("ADMIN_MODE=false;activeTab='announcements';announcementSeen.clear();announcementState.loaded=true;announcementState.items=[{id:103,body:'new'},{id:102,body:'photo'},{id:101,body:'old'}];announcementSeen.add(101);renderApp()",context);
-assert.equal(vm.runInContext('announcementLandingTarget().id',context),102);
+assert.equal(vm.runInContext('announcementLandingTarget().id',context),103);
 const announcementScreen=document.getElementById('scr-announcements');
 announcementScreen.scrollTop=0;
 Object.defineProperty(announcementScreen,'scrollHeight',{value:1600,configurable:true});
@@ -547,7 +547,7 @@ announcementScreen.getBoundingClientRect=()=>({top:0});
 for (const edge of announcementScreen.querySelectorAll('[data-ann-edge="start"]')) edge.getBoundingClientRect=()=>({top:Number(edge.dataset.annId)*10-announcementScreen.scrollTop});
 context.requestAnimationFrame=callback=>callback();
 vm.runInContext('requestAnnouncementLanding();positionAnnouncementView()',context);
-assert.equal(announcementScreen.scrollTop,1004,'Open first unread, rather than oldest message');
+assert.equal(announcementScreen.scrollTop,1014,'Open newest message even when older messages are unread');
 vm.runInContext('requestAnnouncementLanding(103);positionAnnouncementView()',context);
 assert.equal(announcementScreen.scrollTop,1014,'Notification opens its specific unread message');
 vm.runInContext('requestAnnouncementLanding(104);positionAnnouncementView()',context);
@@ -572,3 +572,12 @@ assert.ok(dinnerMarkup.includes('Soup')&&dinnerMarkup.includes('Chicken')&&dinne
 assert.ok(vm.runInContext('christmasDinnerResults(dinnerFixture,3,"Nobody")',context).includes('No matching name'));
 assert.ok(vm.runInContext('christmasDinnerResults([{name:"<script>",menu:"MEAT"}],4)',context).includes('&lt;script&gt;'));
 console.log('PASS: Christmas dinner placement, course display, accent-insensitive search and safe guest names.');
+
+vm.runInContext("ADMIN_MODE=false;activeTab='announcements';announcementSeen.clear();announcementState.items=[{id:101},{id:102},{id:103}];markAnnouncementSeen(103)",context);
+assert.equal(vm.runInContext('announcementUnread()',context),0,'Reading newest message completes the conversation');
+assert.equal(vm.runInContext('announcementLandingTarget()',context),null,'Return to caught-up after newest read');
+vm.runInContext('announcementState.items.push({id:104})',context);
+assert.equal(vm.runInContext('announcementLandingTarget().id',context),104,'Next new message opens next time');
+const dinnerItinerary=vm.runInContext('renderItineraryDays()',context);
+assert.ok(dinnerItinerary.includes('data-dinner-day="3"')&&dinnerItinerary.includes('data-dinner-day="4"'),'Both menu lookups accessible in Itinerary');
+console.log('PASS: latest-message conversation completion and both itinerary dinner lookups.');
