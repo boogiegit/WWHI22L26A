@@ -1345,11 +1345,13 @@ function dayResourceItemCard(item, day) {
 
 function dayLinksAndDocumentsSection(day, variant = "default") {
   if (!day) return "";
-  const items = getDayResourceLinks(day.number);
+  const existingItems = getDayResourceLinks(day.number);
+  const scheduled = (toolsConfig().scheduledResourceLinks || []).filter(item => item.days.includes(day.number) && item.views.includes(variant) && !existingItems.some(existing => existing.url === item.url));
+  const items = [...existingItems, ...scheduled];
   const itemMarkup = items.map((item, index) => `
     <div class="day-link-row">
       ${dayResourceItemCard(item, day)}
-      ${FULL_ADMIN_UI ? `<button class="day-link-remove" type="button" onclick="adminRemoveDayResource(${day.number}, ${index})" aria-label="Remove resource">×</button>` : ""}
+      ${FULL_ADMIN_UI && index < existingItems.length ? `<button class="day-link-remove" type="button" onclick="adminRemoveDayResource(${day.number}, ${index})" aria-label="Remove resource">×</button>` : ""}
     </div>`).join("");
   return `
     <section class="day-links-section ${variant === "itinerary" ? "itinerary" : ""}">

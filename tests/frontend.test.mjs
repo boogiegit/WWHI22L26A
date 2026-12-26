@@ -581,3 +581,12 @@ assert.equal(vm.runInContext('announcementLandingTarget().id',context),104,'Next
 const dinnerItinerary=vm.runInContext('renderItineraryDays()',context);
 assert.ok(dinnerItinerary.includes('data-dinner-day="3"')&&dinnerItinerary.includes('data-dinner-day="4"'),'Both menu lookups accessible in Itinerary');
 console.log('PASS: latest-message conversation completion and both itinerary dinner lookups.');
+
+for(const [day,view] of [[5,'default'],[5,'itinerary'],[6,'itinerary']]) {
+ assert.ok(vm.runInContext(`dayLinksAndDocumentsSection(dayByNumber(${day}),"${view}")`,context).includes('https://trafalgarmenu.fillout.com/t/fbGeWTAKJbus'));
+}
+assert.ok(!vm.runInContext('dayLinksAndDocumentsSection(dayByNumber(6))',context).includes('fbGeWTAKJbus'));
+vm.runInContext('dayResourceCache.set(dayResourceLinksKey(5),JSON.stringify({items:[{url:"https://example.com/existing",title:"Existing admin link"}]}))',context);
+const parisResources=vm.runInContext('dayLinksAndDocumentsSection(dayByNumber(5))',context);
+assert.ok(parisResources.includes('Existing admin link')&&parisResources.includes('fbGeWTAKJbus'));
+console.log('PASS: Paris dinner form in Today Day 5 and Itinerary Days 5/6, preserving admin links.');

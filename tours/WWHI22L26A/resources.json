@@ -500,6 +500,35 @@
           }
         ]
       }
-    }
+    },
+    "scheduledResourceLinks": [
+      {
+        "days": [
+          5
+        ],
+        "views": [
+          "default",
+          "itinerary"
+        ],
+        "url": "https://trafalgarmenu.fillout.com/t/fbGeWTAKJbus",
+        "title": "Paris Dinner Selection",
+        "description": "Please complete your Paris dinner choices. Submit one form per guest.",
+        "publisher": "Fillout",
+        "kind": "link"
+      },
+      {
+        "days": [
+          6
+        ],
+        "views": [
+          "itinerary"
+        ],
+        "url": "https://trafalgarmenu.fillout.com/t/fbGeWTAKJbus",
+        "title": "Paris Dinner Selection",
+        "description": "Please complete your Paris dinner choices. Submit one form per guest.",
+        "publisher": "Fillout",
+        "kind": "link"
+      }
+    ]
   }
 }
