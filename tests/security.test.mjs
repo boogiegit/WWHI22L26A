@@ -459,11 +459,13 @@ for(const format of ['pdf','image'])check((await request({},'colosseumTicket',un
 check((await request({},'colosseumTicket',undefined,{query:{id:'../server/config.local.php'}})).status===404,'Ticket paths cannot be supplied');
 check((await request({},'colosseumTicket',undefined,{query:{id:'b'.repeat(24)}})).status===404,'Only indexed tickets are served');
 fs.mkdirSync(path.join(site,'data'),{recursive:true});
-fs.writeFileSync(path.join(site,'data/christmas-dinners.json'),JSON.stringify({3:[{name:'Test Guest',starter:'Soup',main:'Chicken',dessert:'Cake',email:'must-not-be-shared'}],4:[{name:'Test Guest',menu:'MEAT'}]}));
+fs.writeFileSync(path.join(site,'data/christmas-dinners.json'),JSON.stringify({3:[{name:'Test Guest',starter:'Soup',main:'Chicken',dessert:'Cake',email:'must-not-be-shared'}],4:[{name:'Test Guest',menu:'MEAT'}],10:[{name:'Paris Guest',starter:'Salad',main:'Risotto',dessert:'Profiteroles',email:'private'}]}));
 const dinner=await request({},'christmasDinnerChoices',undefined,{query:{day:3}});
 check(dinner.status===200&&dinner.data.choices[0].starter==='Soup','Christmas Eve choices available to guests');
 check(!JSON.stringify(dinner.data).includes('must-not-be-shared'),'Only name and selected menu fields are exposed');
 check((await request({},'christmasDinnerChoices',undefined,{query:{day:4}})).data.choices[0].menu==='MEAT','Christmas Day returns selected menu');
+const parisDinner=await request({},'christmasDinnerChoices',undefined,{query:{day:10}});
+check(JSON.stringify(parisDinner.data.choices)==JSON.stringify([{name:'Paris Guest',starter:'Salad',main:'Risotto',dessert:'Profiteroles'}]),'Paris dinner exposes only menu fields');
 check((await request({},'christmasDinnerChoices',undefined,{query:{day:'../'}})).status===400,'Invalid dinner day rejected');
 php.exit();
 console.log(`PASS: ${checks} PHP/API, permissions, privacy, exclusion and JavaScript syntax checks.`);

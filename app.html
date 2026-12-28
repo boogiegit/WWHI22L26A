@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <title>Xmas Whirl 2026</title>
 <link rel="stylesheet" href="./css/christmas-dinners.css?v=20261223">
-<script src="./js/services/christmas-dinners.js?v=20261223"></script>
+<script src="./js/services/christmas-dinners.js?v=20261228"></script>
 <link rel="stylesheet" href="./css/app.css?v=20261210-daily">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
@@ -1615,23 +1615,6 @@ function dayMenuChoiceLookupCard(day) {
     </div>`;
 }
 
-function moulinRougeMenuChoiceLookupCard(day) {
-  if (!day || day.number !== 10) return "";
-  return `
-    <div class="meal-choice-card itinerary">
-      <div class="meal-choice-kicker">The Moulin Rouge</div>
-      <div class="meal-choice-title">Your Moulin Rouge menu choices</div>
-      <div class="meal-choice-body">Type the first few letters of your name to see the starter, main course and dessert you selected.</div>
-      <div class="meal-choice-lookup">
-        <input class="meal-choice-input" id="menu-choice-name-${day.number}" type="search" autocomplete="name" placeholder="Type your name" onkeydown="if (event.key === 'Enter') searchMenuChoice(${day.number}, 'moulinRouge')">
-        <div class="meal-choice-actions">
-          <button class="meal-choice-btn" type="button" onclick="searchMenuChoice(${day.number}, 'moulinRouge')">See Your Menu Choice</button>
-        </div>
-      </div>
-      <div class="meal-choice-result" id="menu-choice-result-${day.number}" aria-live="polite"></div>
-    </div>`;
-}
-
 function tomorrowPreviewCard(day) {
   if (!day) return "";
   const unlock = fullDayUnlockInfo(day);
@@ -1918,6 +1901,7 @@ const SCHEDULE_MAP_LINKS = [
 ];
 
 function dayTimelineExtraHtml(day, item) {
+  if ((day?.number === 9 && String(item?.time) === "15:15" && /return.*hotel/i.test(item?.title || "")) || (day?.number === 10 && String(item?.time) === "18:00" && /included dinner.*local restaurant/i.test(item?.title || ""))) return christmasDinnerCard(10);
   if ((day?.number === 3 && /included dinner.*local restaurant/i.test(item?.title || "")) || (day?.number === 4 && /christmas dinner|falciani/i.test(item?.title || "") && String(item?.time) === "18:00")) return christmasDinnerCard(day.number);
   if (day?.number === 6 && /arrival.*colosseum/i.test(String(item?.title || ""))) return colosseumTicketsCard(true);
   if (day?.number === 7 && /^depart rome$/i.test(String(item?.title || '').trim())) return '';
@@ -4175,7 +4159,7 @@ function renderItineraryDays() {
                 ${itineraryPeriodMarkup(day)}
                 ${[3,4].includes(day.number) ? christmasDinnerCard(day.number) : ""}
                 ${day.number === 6 ? colosseumTicketsCard(true) : ""}
-                ${moulinRougeMenuChoiceLookupCard(day)}
+                ${day.number === 10 ? christmasDinnerCard(10) : ""}
                 ${cityGuidesSection(day)}
                 ${renderDayContentAdminEditor(day)}
                 ${dayResourceButtons(day, "itinerary")}

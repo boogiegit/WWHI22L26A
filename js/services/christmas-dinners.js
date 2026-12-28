@@ -1,10 +1,11 @@
 // Guest menu lookup. Operational selections are served separately, never bundled in Git.
 const christmasDinnerCache = new Map();
 function christmasDinnerInfo(day) {
+  if (Number(day) === 10) return {title:'Paris dinner choices',date:'31 December 2026 · Paris',time:'18:00'};
   return Number(day) === 3 ? {title:'Christmas Eve dinner',date:'24 December 2026 · Innsbruck',time:'18:20'} : {title:'Christmas Day dinner',date:'25 December 2026 · Venice',time:'18:00'};
 }
 function christmasDinnerCard(day) {
-  if (![3,4].includes(Number(day))) return '';
+  if (![3,4,10].includes(Number(day))) return '';
   const info=christmasDinnerInfo(day);
   return `<details class="christmas-menu" data-dinner-day="${day}" ontoggle="if(this.open)loadChristmasDinner(this)">
     <summary><span>🍽️ ${escapeHtml(info.title)}<small>Find your name · View your menu choices</small></span></summary>
@@ -22,7 +23,7 @@ function christmasDinnerResults(choices,day,query='') {
   if(!matches.length) return '<p>No matching name. Try your first name or surname, or ask Brendon.</p>';
   return matches.map(row=>`<details class="christmas-menu-person"><summary>${escapeHtml(row.name)}</summary><div class="christmas-menu-selection">
     <p class="christmas-menu-date">${escapeHtml(info.date)}</p><h3>${escapeHtml(row.name)}</h3><p>${escapeHtml(info.title)} · ${info.time}</p>
-    <dl>${(Number(day)===3?[['Starter',row.starter],['Main course',row.main],['Dessert',row.dessert]]:[['Your chosen menu',row.menu]]).map(([label,value])=>`<dt>${label}</dt><dd>${escapeHtml(value||'No selection recorded')}</dd>`).join('')}</dl>
+    <dl>${(Number(day)!==4?[['Starter',row.starter],['Main course',row.main],['Dessert',row.dessert]]:[['Your chosen menu',row.menu]]).map(([label,value])=>`<dt>${label}</dt><dd>${escapeHtml(value||'No selection recorded')}</dd>`).join('')}</dl>
     <p class="christmas-menu-save">📱 Take a screenshot to save your choices.</p>
     </div></details>`).join('');
 }

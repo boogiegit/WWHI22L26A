@@ -590,3 +590,12 @@ vm.runInContext('dayResourceCache.set(dayResourceLinksKey(5),JSON.stringify({ite
 const parisResources=vm.runInContext('dayLinksAndDocumentsSection(dayByNumber(5))',context);
 assert.ok(parisResources.includes('Existing admin link')&&parisResources.includes('fbGeWTAKJbus'));
 console.log('PASS: Paris dinner form in Today Day 5 and Itinerary Days 5/6, preserving admin links.');
+
+assert.ok(vm.runInContext('dayTimelineExtraHtml({number:9},{time:"15:15",title:"Return to hotel - Free afternoon and evening"})',context).includes('data-dinner-day="10"'));
+assert.ok(vm.runInContext('dayTimelineExtraHtml({number:10},{time:"18:00",title:"Paris included dinner at a local restaurant"})',context).includes('Paris dinner choices'));
+assert.ok(!vm.runInContext('dayTimelineExtraHtml({number:9},{time:"11:10",title:"Return to hotel"})',context).includes('christmas-menu'));
+const parisMenu=vm.runInContext('christmasDinnerResults([{name:"Example Guest",starter:"No starter please",main:"Risotto",dessert:"Profiteroles"}],10)',context);
+assert.ok(parisMenu.includes('No starter please')&&parisMenu.includes('Risotto')&&parisMenu.includes('Profiteroles')&&parisMenu.includes('screenshot'));
+const parisItinerary=vm.runInContext('renderItineraryDays()',context);
+assert.equal((parisItinerary.match(/data-dinner-day="10"/g)||[]).length,1);
+assert.ok(!parisItinerary.includes('Your Moulin Rouge menu choices'));
