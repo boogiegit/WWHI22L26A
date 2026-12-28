@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 function onwardNameKey(string $name): string {
-    $name = preg_replace('/\(\s*[12]\s*(?:people|persons?)\s*\)/iu', '', $name);
+    $name = preg_replace('/\(\s*\d+\s*(?:people|persons?)\s*\)/iu', '', $name);
     $name = str_replace(["'", '’'], '', (function_exists('mb_strtolower') ? mb_strtolower($name, 'UTF-8') : strtolower($name)));
     $tokens = preg_split('/[^\p{L}\p{N}]+/u', $name, -1, PREG_SPLIT_NO_EMPTY);
     $tokens = array_values(array_filter($tokens, static fn($word) => $word !== 'and'));
@@ -10,7 +10,19 @@ function onwardNameKey(string $name): string {
     return implode(' ', $tokens);
 }
 
+function additionalOnwardRecords(array $rules): array {
+    $records = [];
+    foreach ($rules as $rule) {
+        if (is_array($rule['record'] ?? null) && is_string($rule['record']['name'] ?? null)
+            && trim($rule['record']['name']) !== ''
+            && in_array($rule['record']['plan'] ?? '', ['flying','eurostar','staying'], true)) $records[] = $rule['record'];
+    }
+    return $records;
+}
+
 function reconcileOnwardRecords(array $records, array $rules = []): array {
+    // Director additions remain private; newer guest submissions can supersede them.
+    $records = array_merge($records, additionalOnwardRecords($rules));
     $aliases = [];
     foreach ($rules as $index => $rule) {
         foreach (array_merge($rule['names'] ?? [], [$rule['name'] ?? '']) as $name) $aliases[onwardNameKey($name)] = $index;
@@ -64,7 +76,7 @@ function onwardSummary(): array {
     }
     $path = dirname(__DIR__) . '/.private/onward-reconciliation.json';
     $rules = is_file($path) ? json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR) : [];
-    return ['records' => reconcileOnwardRecords($records, $rules), 'submissionCount' => count($records)];
+    return ['records' => reconcileOnwardRecords($records, $rules), 'submissionCount' => count($records) + count(additionalOnwardRecords($rules))];
 }
 
 function validateOnwardRecord($input, string $suffix): array {

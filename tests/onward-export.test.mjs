@@ -57,6 +57,18 @@ assert.equal(OnwardExport.travellers(couples).length,3);
 assert.equal(OnwardExport.values(OnwardExport.flyers(couples)[0])[0],'Synthetic Alex and Sam Example (2 people)');
 console.log('PASS: couples remain together and count as two in all tallies.');
 
+const families = [{...base,name:'Synthetic family',partySize:4},
+  {...base,name:'Synthetic private group',partySize:6,transferType:'private'},
+  {plan:'staying',name:'Synthetic staying family',partySize:4}];
+assert.deepEqual(OnwardExport.tallies(families).map(t=>t.count),[4,6,0,4]);
+assert.equal(OnwardExport.values(families[0])[0],'Synthetic family (4 people)');
+assert.equal(OnwardExport.nameKey('Synthetic family (4 people)'),OnwardExport.nameKey('Synthetic family'));
+assert.equal(OnwardExport.tallies([{...base,partySize:-4}])[0].count,1);
+assert.ok(new TextDecoder().decode(OnwardExport.workbook(families)).includes('ONWARD TRAVEL · WWHI22L26A'));
+assert.equal(OnwardExport.values({...base,transferType:'private',pickupTime:'06:20'})[6],'PT / private · pickup 06:20');
+assert.equal(OnwardExport.values({...base,transferType:'private',pickupTime:'invalid'})[6],'PT / private');
+console.log('PASS: confirmed family sizes are displayed and counted correctly.');
+
 const repeated = [...couples, {...couples[0], name:'  SYNTHETIC Alex and Sam Example ', sharedKey:'other-session', submittedAt:'later'}, {...couples[1]}, {...couples[2]}];
 assert.equal(OnwardExport.travellers(repeated).length,3);
 assert.deepEqual(OnwardExport.tallies(repeated).map(t=>t.count),[2,0,2,2]);

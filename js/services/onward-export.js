@@ -2,13 +2,13 @@
 (function (global) {
   'use strict';
   const headers = ['NAME', 'JOURNEY', 'FLIGHT DATE', 'TIME', 'FLIGHT NO.', 'TERMINAL', 'TRANSFER'];
-  const people = row => row.partySize === 2 ? 2 : 1;
+  const people = row => Number.isInteger(row.partySize) && row.partySize >= 1 && row.partySize <= 100 ? row.partySize : 1;
   const totalPeople = rows => rows.reduce((total,row)=>total+people(row),0);
   // A corrected submission belongs to the same traveller even when flight details change.
   // Keep whole submissions together: never mix fields from different travel plans.
   function nameKey(value) {
     return String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase().replace(/\(\s*[12]\s*(?:people|persons?)\s*\)/g, '')
+      .toLowerCase().replace(/\(\s*\d+\s*(?:people|persons?)\s*\)/g, '')
       .replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(/\s+/)
       .filter(token => token && token !== 'and').sort().join(' ');
   }
@@ -37,13 +37,14 @@
     return uniqueRecords(rows).filter(row => row.plan === 'flying').map(row => ({...row, group: group(row)})).sort((a,b) => a.group-b.group || String(a.flightDate || '').localeCompare(String(b.flightDate || '')) || String(a.flightTime || '').localeCompare(String(b.flightTime || '')) || String(a.name || '').localeCompare(String(b.name || '')));
   }
   function values(row) {
-    const names=people(row)===2 ? `${row.name} (2 people)` : row.name;
+    const names=people(row)>1 ? `${row.name} (${people(row)} people)` : row.name;
     if (row.plan === 'staying') return [names, 'Staying in Paris', '', '', '', '', '—'];
     if (row.plan === 'eurostar') return [names, 'Eurostar', ...(row.londonFlying === 'yes'
       ? [row.londonFlightDate, row.londonFlightTime, row.londonFlightNumber, row.londonTerminal]
       : ['', '', 'No flight', '']), '—'];
-    return [names, 'Paris flight', row.flightDate, row.flightTime, row.flightNumber, row.terminal,
-      ['','Complimentary','PT / private','Own','Review'][row.group || group(row)]];
+    const transfer = ['','Complimentary','PT / private','Own','Review'][row.group || group(row)];
+    const pickup = row.transferType === 'private' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.pickupTime || '') ? ` · pickup ${row.pickupTime}` : '';
+    return [names, 'Paris flight', row.flightDate, row.flightTime, row.flightNumber, row.terminal, transfer + pickup];
   }
   function eurostar(rows) { return uniqueRecords(rows).filter(r=>r.plan==='eurostar').sort((a,b)=>String(a.eurostarDate||'').localeCompare(String(b.eurostarDate||'')) || String(a.eurostarTime||'').localeCompare(String(b.eurostarTime||'')) || String(a.name||'').localeCompare(String(b.name||''))); }
   function travellers(rows) { return [...flyers(rows), ...eurostar(rows).map(row=>({...row,group:3})), ...uniqueRecords(rows).filter(r=>r.plan==='staying').sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''))).map(row=>({...row,group:4}))]; }
@@ -84,7 +85,7 @@
   function workbook(records) {
     const rows=travellers(records), end=rows.length+2;
     const cell=(value,col,row,style=0)=>`<c r="${String.fromCharCode(65+col)}${row}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${xml(value)}</t></is></c>`;
-    const title=`<row r="1" ht="24" customHeight="1">${cell('ONWARD TRAVEL · EWHI11J26A',0,1,1)}</row>`;
+    const title=`<row r="1" ht="24" customHeight="1">${cell('ONWARD TRAVEL · WWHI22L26A',0,1,1)}</row>`;
     const heading=`<row r="2" ht="23" customHeight="1">${headers.map((h,c)=>cell(h,c,2,1)).join('')}</row>`;
     const widths=[24,14,13,8,12,10,17];
     const body=rows.map((r,i)=>{
@@ -93,7 +94,7 @@
       return `<row r="${i+3}" ht="${Math.max(18,lines*13)}" customHeight="1">${cells.map((v,c)=>cell(v,c,i+3,r.plan==='eurostar' && r.londonFlying==='yes' && c>=2 && c<=5 ? 6 : r.group+1)).join('')}</row>`;
     }).join('');
     const counts=tallies(records), lastRow=end+1+counts.length;
-    const summary=`<row r="${end+1}" ht="22" customHeight="1">${cell('Italic flight details = London flights after Eurostar. Couples stay together and count as two people.',0,end+1,0)}</row>`+
+    const summary=`<row r="${end+1}" ht="22" customHeight="1">${cell('Italic flight details = London flights after Eurostar. Families count by their confirmed party size.',0,end+1,0)}</row>`+
       counts.map((item,i)=>`<row r="${end+2+i}" ht="20" customHeight="1">${cell(`${item.label} — ${item.count} guest${item.count===1?'':'s'}`,0,end+2+i,item.style)}</row>`).join('');
     const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
     const styles=`<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="${ns}"><fonts count="3"><font><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="10"/><name val="Calibri"/></font><font><b/><i/><sz val="10"/><color rgb="FF17365D"/><name val="Georgia"/></font></fonts><fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${['F15B32','92D050','FFFF00','00B0F0','FCE4D6'].map(c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`).join('')}</fills><borders count="2"><border/><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${[2,3,4,5,6].map((f,i)=>`<xf numFmtId="0" fontId="${i===0?1:0}" fillId="${f}" borderId="1" xfId="0" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`).join('')}<xf numFmtId="0" fontId="2" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;

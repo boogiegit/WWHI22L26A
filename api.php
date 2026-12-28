@@ -202,7 +202,8 @@ if ($action === 'analyticsSummary') {
     foreach (onwardSummary()['records'] as $record) {
         $onward[$record['plan']]++;
         $onward['total']++;
-        $onwardPeople += ($record['partySize'] ?? 1) === 2 ? 2 : 1;
+        $size = $record['partySize'] ?? 1;
+        $onwardPeople += is_int($size) && $size >= 1 && $size <= 100 ? $size : 1;
     }
     $breakdown = $db->query('SELECT label, SUM(count) AS count FROM analytics_breakdown GROUP BY label ORDER BY count DESC')->fetchAll(PDO::FETCH_ASSOC);
     respond(['enabled' => !empty($config['analytics_enabled']), 'events' => $rows, 'onward' => $onward, 'onwardPeople' => $onwardPeople, 'breakdown' => $breakdown, 'resetAt' => $db->query('SELECT created FROM analytics_archives WHERE restored=0 ORDER BY id DESC LIMIT 1')->fetchColumn() ?: null]);

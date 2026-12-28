@@ -334,6 +334,14 @@ const cleaned=JSON.parse(reconciledCheck.text);
 check(cleaned[0].length===3 && cleaned[0][0].plan==='flying','Name punctuation/order and latest submission reconciled');
 check(cleaned[1].length===2 && cleaned[1][0].flightTime==='11:45' && cleaned[1][0].plan==='flying','Confirmed aliases and travel correction applied once');
 check(cleaned[2][0].plan==='eurostar' && !cleaned[2][0].flightTime,'Later submissions can change plans without inherited flight fields');
+const addedTraveller = await php.run({code:`<?php require_once '/site/server/onward.php';
+$rule=['name'=>'Synthetic traveller','partySize'=>4,'record'=>['name'=>'Synthetic traveller','plan'=>'flying','flightTime'=>'10:20','submittedAt'=>'2026-12-28']];
+$first=reconcileOnwardRecords([],[$rule]);
+$updated=reconcileOnwardRecords([['name'=>'Synthetic traveller','plan'=>'flying','flightTime'=>'12:00','submittedAt'=>'2026-12-29']],[$rule]);
+echo json_encode([$first,$updated]);`});
+const added=JSON.parse(addedTraveller.text);
+check(added[0].length===1 && added[0][0].partySize===4,'Director-confirmed additional traveller included');
+check(added[1].length===1 && added[1][0].flightTime==='12:00','Later guest submission supersedes manual record without double counting');
 
 // Broadcast isolation, idempotency, controlled public photos and subscription ownership.
 const announcer={}, reader={};
