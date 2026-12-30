@@ -1327,7 +1327,7 @@
       },
       "guest": {
         "title": "Paris Sightseeing and Free Time",
-        "narrative": "Enjoy included Paris sightseeing and time in the Latin Quarter, the optional Montmartre and Artists’ Village experience, then the optional La Nouvelle Eve cabaret show and farewell dinner.",
+        "narrative": "Enjoy the optional Montmartre and Artists’ Village experience in the morning, followed by included Paris sightseeing and time in the Latin Quarter, then the optional Moulin Rouge cabaret show and farewell dinner.",
         "meals": [
           "Breakfast",
           "Lunch"
@@ -1343,36 +1343,36 @@
           "hideKindChip": false
         },
         {
-          "time": "08:15",
-          "title": "Depart hotel for included sightseeing",
+          "time": "08:00",
+          "title": "Depart hotel for Montmartre and Artists’ Village",
           "kind": "transport",
           "note": "",
           "hideKindChip": false
         },
         {
-          "time": "09:15",
-          "title": "Arrive in the Latin Quarter",
-          "kind": "included",
-          "note": "Included sightseeing and time to visit Notre Dame, browse the shops and enjoy a coffee.",
-          "hideKindChip": false
-        },
-        {
-          "time": "11:30",
-          "title": "Meet for departure from the Latin Quarter",
-          "kind": "transport",
-          "note": "",
-          "hideKindChip": false
-        },
-        {
-          "time": "12:00",
+          "time": "09:00",
           "title": "Arrive Montmartre — Montmartre and Artists’ Village",
           "kind": "optional",
           "note": "Optional Experience.",
           "hideKindChip": false
         },
         {
-          "time": "14:30",
-          "title": "Depart Montmartre for hotel",
+          "time": "11:00",
+          "title": "Meet for departure from Montmartre",
+          "kind": "transport",
+          "note": "",
+          "hideKindChip": false
+        },
+        {
+          "time": "12:00",
+          "title": "Arrive in the Latin Quarter",
+          "kind": "included",
+          "note": "Included sightseeing and time to visit Notre Dame, browse the shops and enjoy a coffee.",
+          "hideKindChip": false
+        },
+        {
+          "time": "14:15",
+          "title": "Depart the Latin Quarter for hotel",
           "kind": "transport",
           "note": "",
           "hideKindChip": false
@@ -1386,7 +1386,7 @@
         },
         {
           "time": "17:45",
-          "title": "Depart hotel for La Nouvelle Eve cabaret show and farewell dinner",
+          "title": "Depart hotel for Moulin Rouge cabaret show and farewell dinner",
           "note": "Optional Experience.",
           "kind": "optional",
           "hideKindChip": false
